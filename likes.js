@@ -4,10 +4,8 @@
    url:      optional link; the card opens it in a new tab.
    image:    optional file name inside assets/likes/ (shown at the top of the card). */
 const LIKES = [
-  { title: "PC Gaming", category: "Games", note: "Edit this note in likes.js." },
-  { title: "Retro Gaming", category: "Games", note: "Edit this note in likes.js." },
-  { title: "Personal Archiving", category: "Random", note: "Edit this note in likes.js." },
-];
+  { title: "PC Gaming", category: "Games"" },
+  { title: "Retro Gaming", category: "Games"" },];
 
 let likesCategory = "All";
 
