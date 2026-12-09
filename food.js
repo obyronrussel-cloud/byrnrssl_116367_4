@@ -10,7 +10,7 @@ const FOOD_MEDIA = [
 
 const orderButton = document.getElementById("order-button");
 if (ORDER_URL) {
-  orderButton.href = https://www.facebook.com/KrazyKrunchyChicken;
+  orderButton.href = ORDER_URL;
 } else {
   orderButton.addEventListener("click", (e) => {
     e.preventDefault();
