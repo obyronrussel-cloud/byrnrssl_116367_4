@@ -28,7 +28,6 @@
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
           <li><a href="socials.html" class="nav-link">Socials</a></li>
-          <li><a href="featured.html" class="nav-link">Featured</a></li>
           <li><a href="photos.html" class="nav-link">Photos</a></li>
           <li><a href="food.html" class="nav-link">KKC</a></li>
         </ul>
@@ -77,7 +76,21 @@
       </div>
     </section>
 
-    <!-- 2. STUFF I LIKE (edit the list in likes.js) -->
+    <!-- 2. FEATURED CONTENTS (same feed as the Featured tab, set in script.js) -->
+    <section id="embeds" class="section" aria-labelledby="embeds-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Feeds and streams</p>
+            <h2 id="embeds-heading" class="section-title">Featured Contents</h2>
+          </div>
+          <div class="filter-tabs" id="embed-filter-tabs" role="group" aria-label="Filter embedded content"></div>
+        </div>
+        <div class="embeds-grid" id="embeds-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. STUFF I LIKE (edit the list in likes.js) -->
     <section id="likes" class="section" aria-labelledby="likes-heading">
       <div class="container">
         <div class="section-header">
