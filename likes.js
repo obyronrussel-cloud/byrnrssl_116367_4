@@ -7,10 +7,6 @@ const LIKES = [
   { title: "PC Gaming", category: "Games", note: "Edit this note in likes.js." },
   { title: "Retro Gaming", category: "Games", note: "Edit this note in likes.js." },
   { title: "Personal Archiving", category: "Random", note: "Edit this note in likes.js." },
-  { title: "Makwento", category: "Videos", note: "On my Featured tab.", url: "https://www.facebook.com/MakwentoPH" },
-  { title: "Chambalero", category: "Videos", note: "On my Featured tab.", url: "https://youtu.be/P0LRpN38_fg" },
-  { title: "Top Podcast", category: "Music", note: "My 2026 Spotify Wrapped pick.", url: "https://open.spotify.com/show/0ZJRL9GoGYZIwRVa7Fd2KA" },
-  { title: "Krazy Krunchy Chicken", category: "Food", note: "Crispy wings. See the KKC tab.", url: "food.html" }
 ];
 
 let likesCategory = "All";
