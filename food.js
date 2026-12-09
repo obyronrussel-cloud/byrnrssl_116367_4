@@ -6,6 +6,10 @@ const ORDER_URL = "https://m.me/KrazyKrunchyChicken";
    { file: "adobo.jpg", caption: "Chicken adobo" },
    { file: "cooking.mp4", caption: "Fresh from the kitchen" },   */
 const FOOD_MEDIA = [
+      { file: "942314297_1154391817177102_4565553511033898537_n.jpg", caption: "Chicken adobo" },
+      { file: "942314297_1154391817177102_4565553511033898537_n.jpg", caption: "Chicken adobo" },
+      { file: "942314297_1154391817177102_4565553511033898537_n.jpg", caption: "Chicken adobo" },
+      { file: "942314297_1154391817177102_4565553511033898537_n.jpg", caption: "Chicken adobo" },
 ];
 
 const orderButton = document.getElementById("order-button");
