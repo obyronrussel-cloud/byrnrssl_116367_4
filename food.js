@@ -1,6 +1,6 @@
 /* 1. Paste the ordering link between the quotes
       (Messenger, e.g. "https://m.me/PageName", or an order form). */
-const ORDER_URL = "https://www.facebook.com/KrazyKrunchyChicken";
+const ORDER_URL = "https://m.me/KrazyKrunchyChicken";
 
 /* 2. Put files in assets/food/ and list them here. Example:
    { file: "adobo.jpg", caption: "Chicken adobo" },
