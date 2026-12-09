@@ -1,6 +1,6 @@
 /* 1. Paste the ordering link between the quotes
       (Messenger, e.g. "https://m.me/PageName", or an order form). */
-const ORDER_URL = "";
+const ORDER_URL = "https://www.facebook.com/KrazyKrunchyChicken";
 
 /* 2. Put files in assets/food/ and list them here. Example:
    { file: "adobo.jpg", caption: "Chicken adobo" },
@@ -10,7 +10,7 @@ const FOOD_MEDIA = [
 
 const orderButton = document.getElementById("order-button");
 if (ORDER_URL) {
-  orderButton.href = ORDER_URL;
+  orderButton.href = https://www.facebook.com/KrazyKrunchyChicken;
 } else {
   orderButton.addEventListener("click", (e) => {
     e.preventDefault();
