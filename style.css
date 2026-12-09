@@ -1345,3 +1345,6 @@ html.lightbox-open { overflow: hidden; }
   .lb-image { max-width: calc(100vw - 152px); max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); }
   .lb-prev, .lb-next { top: calc(50% - 24px); bottom: auto; }
 }
+
+/* Make room for the extra nav tab on narrow tablets */
+@media (min-width: 721px) and (max-width: 860px) { .brand-handle { display: none; } }
