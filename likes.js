@@ -4,10 +4,9 @@
    url:      optional link; the card opens it in a new tab.
    image:    optional file name inside assets/likes/ (shown at the top of the card). */
 const LIKES = [
-  { title: "PC Gaming", category: "Games", note: "Eww Valorant", image: "https://images.launchbox-app.com//e554925b-2a7b-4429-b324-eb68b54a9118.png" },
-  { title: "Retro Gaming", category: "Games", note: " I <3 Pokemon", image: "https://..." },
+  { title: "PC Gaming", category: "Games", note: "Eww Valorant" },
+  { title: "Retro Gaming", category: "Games", note: " I <3 Pokemon" },
 ];
-
 
 let likesCategory = "All";
 
