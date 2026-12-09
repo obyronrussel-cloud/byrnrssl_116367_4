@@ -6,7 +6,7 @@
   <meta name="description" content="Byron Russel's profile, social links and featured videos and music." />
   <meta name="author" content="Byron Russel" />
   <meta name="theme-color" content="#111113" />
-  <meta property="og:title" content="Links ni Byron />
+  <meta property="og:title" content="Links ni Byron" />
   <meta property="og:description" content="Profile details, social channels, and featured contents by Byron Russel (@byrnrssl_116367_4)." />
   <meta property="og:type" content="website" />
   <title>@byrnrssl_116367_4</title>
@@ -71,9 +71,26 @@
                   <!-- Populated via SITE_CONFIG in script.js -->
                 </ul>
               </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    
+
+    <!-- 2. STUFF I LIKE (edit the list in likes.js) -->
+    <section id="likes" class="section" aria-labelledby="likes-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="likes-heading" class="section-title">Stuff I like</h2>
+            <p class="section-subtitle">Random things I'm into.</p>
+          </div>
+          <div class="filter-tabs" id="likes-filter-tabs" role="group" aria-label="Filter things I like"></div>
+        </div>
+        <div class="likes-grid" id="likes-grid"></div>
+      </div>
+    </section>
+
   </main>
 
 
@@ -81,5 +98,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
+  <script src="likes.js"></script>
 </body>
 </html>
