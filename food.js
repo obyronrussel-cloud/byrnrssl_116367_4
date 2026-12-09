@@ -10,6 +10,7 @@ const FOOD_MEDIA = [
   { file: "942314297_1154391817177102_4565553511033898537_n.jpg", caption: "Buffalo", width: 1080, height: 1080 },
         { file: "936183796_1154391857177098_4317785726269470460_n.jpg", caption: "Korean BBQ", width: 1080, height: 1080 },
       { file: "939818045_1154391863843764_210969250695390422_n.jpg", caption: "Salted Egg", width: 1080, height: 1080 },
+        { file: "805923557_1074170101865941_2902554120024128080_n.jpg", caption: "Current Menu", width: 1080, height: 1080 },
 ]
 
 const orderButton = document.getElementById("order-button");
