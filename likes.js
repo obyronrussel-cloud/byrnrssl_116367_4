@@ -1,36 +1,51 @@
-/* Things you like. Add one line per item.
-   category: any word; each new word becomes its own filter tab.
-   note:     optional short sentence.
-   url:      optional link; the card opens it in a new tab.
+/* Games I've played. Add one line per game.
+   platform: "PC", "Retro", "Mobile"... each new word becomes its own filter tab.
+   title:    game name.
+   note:     short comment shown in the card body.
+   status:   optional small label in the footer (e.g. "Finished", "Still playing").
+   url:      optional link; shows a "Link" at the bottom right.
    image:    optional file name inside assets/likes/ (shown at the top of the card). */
-const LIKES = [
-  { title: "PC Gaming", category: "Games", note: "Eww Valorant" },
-  { title: "Retro Gaming", category: "Games", note: " I <3 Pokemon" },
+const GAMES = [
+  { platform: "PC", title: "Valorant", note: "Eww Valorant", status: "Played" },
+  { platform: "Retro", title: "Pokemon", note: "I <3 Pokemon", status: "Played" },
 ];
 
-let likesCategory = "All";
+let gamesPlatform = "All";
 
 function renderLikes() {
   const tabs = document.getElementById("likes-filter-tabs");
   const grid = document.getElementById("likes-grid");
   if (!tabs || !grid) return;
 
-  const categories = ["All", ...new Set(LIKES.map((l) => l.category))];
-  tabs.innerHTML = categories.map((c) =>
-    `<button type="button" class="filter-tab ${c === likesCategory ? "active" : ""}" data-likes-filter="${escapeHTML(c)}" aria-pressed="${c === likesCategory}">${escapeHTML(c)}</button>`
+  const platforms = ["All", ...new Set(GAMES.map((g) => g.platform))];
+  tabs.innerHTML = platforms.map((p) =>
+    `<button type="button" class="filter-tab ${p === gamesPlatform ? "active" : ""}" data-likes-filter="${escapeHTML(p)}" aria-pressed="${p === gamesPlatform}">${escapeHTML(p)}</button>`
   ).join("");
 
-  const shown = likesCategory === "All" ? LIKES : LIKES.filter((l) => l.category === likesCategory);
+  const shown = gamesPlatform === "All" ? GAMES : GAMES.filter((g) => g.platform === gamesPlatform);
   grid.innerHTML = shown.length
-    ? shown.map((l) => {
-        const external = l.url && /^https?:/i.test(l.url);
-        const img = l.image
-          ? `<div class="like-thumb"><img src="assets/likes/${encodeURIComponent(l.image)}" alt="" loading="lazy"></div>`
+    ? shown.map((g) => {
+        const img = g.image
+          ? `<div class="embed-frame-wrapper aspect-video"><img class="game-img" src="assets/likes/${encodeURIComponent(g.image)}" alt="" loading="lazy"></div>`
           : "";
-        const body = `${img}<div class="like-body"><span class="like-cat">${escapeHTML(l.category)}</span><h3 class="like-title">${escapeHTML(l.title)}</h3>${l.note ? `<p class="like-note">${escapeHTML(l.note)}</p>` : ""}</div>`;
-        return l.url
-          ? `<a class="like-card" href="${escapeHTML(l.url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${body}</a>`
-          : `<article class="like-card">${body}</article>`;
+        const link = g.url && /^https?:/i.test(g.url)
+          ? `<a href="${escapeHTML(g.url)}" target="_blank" rel="noopener noreferrer">Link &nearr;</a>`
+          : "";
+        return `
+        <article class="embed-card">
+          <div class="embed-header">
+            <div>
+              <span class="embed-platform-tag">${escapeHTML(g.platform)}</span>
+              <h3 class="embed-title">${escapeHTML(g.title)}</h3>
+            </div>
+          </div>
+          ${img}
+          <div class="game-body"><p class="embed-fallback-desc">${escapeHTML(g.note || "")}</p></div>
+          <div class="embed-footer">
+            <span>${escapeHTML(g.status || "")}</span>
+            ${link}
+          </div>
+        </article>`;
       }).join("")
     : `<div class="empty-state">Nothing here yet.</div>`;
 }
@@ -38,7 +53,7 @@ function renderLikes() {
 document.addEventListener("click", (e) => {
   const tab = e.target.closest("[data-likes-filter]");
   if (!tab) return;
-  likesCategory = tab.getAttribute("data-likes-filter");
+  gamesPlatform = tab.getAttribute("data-likes-filter");
   renderLikes();
   document.querySelector("#likes-filter-tabs .filter-tab.active")?.focus();
 });
