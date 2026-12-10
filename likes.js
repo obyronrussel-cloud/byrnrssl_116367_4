@@ -6,8 +6,7 @@
    url:      optional link; shows a "Link" at the bottom right.
    image:    optional file name inside assets/likes/ (shown at the top of the card). */
 const GAMES = [
-{ platform: "PC", title: "Valorant", logo: "https://commons.wikimedia.org/wiki/File:Valorant_logo_-_pink_color_version.svg." }, ];
-
+{ platform: "PC", title: "Game name", Current Rank: "Unranked", url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/960px-Valorant_logo_-_pink_color_version.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20200516191842", image: "Valorant_logo_-_pink_color_version.svg" }
 let gamesPlatform = "All";
 
 function renderLikes() {
