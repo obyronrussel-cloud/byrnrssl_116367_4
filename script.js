@@ -5,7 +5,6 @@ const SITE_CONFIG = {
     bio: "di ko alam ilalagay dito.",
     interests: [
       "PC Gaming",
-      "Personal Archiving",
       "Retro Gaming"
     ]
   },
