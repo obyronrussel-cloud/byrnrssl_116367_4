@@ -1,6 +1,7 @@
 /* Photo lightbox, shared by the KKC and Photos pages */
 (function initLightbox() {
   const grid = document.querySelector(".food-grid");
+  if (!grid) return;
   const thumbs = [...grid.querySelectorAll(".food-zoom")];
   if (!thumbs.length) return;
 

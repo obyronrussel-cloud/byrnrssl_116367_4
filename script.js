@@ -1,14 +1,12 @@
-
-
 const SITE_CONFIG = {
   profile: {
     name: "Byron Russel",
     username: "byrnrssl_116367_4",
-    bio: "idk what to put here.",
+    bio: "I play PC and retro games, archive the things I want to keep, and share a little of it all here.",
     interests: [
       "PC Gaming",
       "Personal Archiving",
-"Retro Gaming"
+      "Retro Gaming"
     ]
   },
   socials: [
@@ -34,8 +32,8 @@ const SITE_CONFIG = {
     {
       id: "spotify",
       platform: "Spotify",
-      username: "By",
-url: "https://open.spotify.com/user/byrnrssl__",
+      username: "@byrnrssl__",
+      url: "https://open.spotify.com/user/byrnrssl__",
 
     },
     {
@@ -48,7 +46,7 @@ url: "https://www.tiktok.com/@byrnrssl_116367_4",
 
   /* Embedded Content & Quick Access Feeds */
   embeds: [
-{ id: "fb-reel-2285291595342133",
+{ id: "fb-reel-1361680915891301",
       platform: "Facebook",
       title: "Featured Makwento Reel",
       type: "iframe",
@@ -70,7 +68,7 @@ url: "https://www.tiktok.com/@byrnrssl_116367_4",
       title: "Featured YT Music Playlist",
       type: "iframe",
       aspect: "standard",
-      embedUrl: "https://www.youtube.com/embed/videoseries?si=8m9YXWLKibbOrOci&amp;list=PLf36Kj2eVO1c",
+      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLf36Kj2eVO1c",
       fallbackUrl: "https://music.youtube.com/playlist?list=PLf36Kj2eVO1c",
     },
     {
@@ -283,11 +281,11 @@ function renderSocials() {
               </div>
             </div>
           </div>
-          <p class="social-desc">${escapeHTML(s.description)}</p>
+          ${s.description ? `<p class="social-desc">${escapeHTML(s.description)}</p>` : ""}
         </div>
         <div class="social-actions">
-          <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open Profile &nearr;</a>
-          <button type="button" class="btn-copy" data-copy-url="${escapeHTML(s.url)}" data-platform="${escapeHTML(s.platform)}">Copy Link</button>
+          <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open profile &nearr;</a>
+          <button type="button" class="btn-copy" data-copy-url="${escapeHTML(s.url)}" data-platform="${escapeHTML(s.platform)}">Copy link</button>
         </div>
       </article>
     `
@@ -362,8 +360,8 @@ function renderEmbeds() {
           </div>
           ${mediaHTML}
           <div class="embed-footer">
-            <span>${escapeHTML(item.note)}</span>
-            <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Direct URL &nearr;</a>
+            <span>${escapeHTML(item.note || item.platform)}</span>
+            <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Open original &nearr;</a>
           </div>
         </article>
       `;

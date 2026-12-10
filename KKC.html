@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Photos, videos and food orders from my sister's business." />
-  <title>Krazy Krunchy Chicken</title>
+  <title>Krazy Krunchy Chicken | Byron Russel</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
+  <script>try{var t=localStorage.getItem("byrnrssl_theme");if(!t&&matchMedia("(prefers-color-scheme: light)").matches)t="light";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,8 +29,8 @@
         </ul>
       </nav>
 
-<div class="header-actions">
-        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-only" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="header-actions">
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-only" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">Menu</button>
         <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle light and dark theme" title="Switch theme">
           <span id="theme-label">Light</span>
         </button>
@@ -43,14 +44,21 @@
         <div class="section-header">
           <div>
             <h1 id="food-heading" class="section-title">Krazy Krunchy Chicken</h1>
-            <p class="section-subtitle">Craving something crispy, juicy, and flavorful? KKC is ready to satisfy your chicken wings cravings! </p>
+            <p class="section-subtitle">Craving something crispy, juicy, and flavorful? KKC is ready to satisfy your chicken wing cravings!</p>
           </div>
-          <a id="order-button" class="btn-primary order-button" href="#" target="_blank" rel="noopener noreferrer">Order food</a>
+          <a id="order-button" class="btn-primary order-button" href="#" target="_blank" rel="noopener noreferrer">Order on Messenger</a>
         </div>
         <div class="food-grid" id="food-grid"></div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Byron Russel <span class="muted">@byrnrssl_116367_4</span></p>
+      <p class="footer-copy-line muted">&copy; <span id="copyright-year">2026</span> Byron Russel</p>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

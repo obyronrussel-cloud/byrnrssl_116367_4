@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Photos taken by Byron Russel." />
-  <title>Photos</title>
+  <title>Photos | Byron Russel</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
+  <script>try{var t=localStorage.getItem("byrnrssl_theme");if(!t&&matchMedia("(prefers-color-scheme: light)").matches)t="light";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -28,8 +29,8 @@
         </ul>
       </nav>
 
-<div class="header-actions">
-        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-only" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="header-actions">
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-only" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">Menu</button>
         <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle light and dark theme" title="Switch theme">
           <span id="theme-label">Light</span>
         </button>
@@ -42,14 +43,21 @@
       <div class="container">
         <div class="section-header">
           <div>
-                        <p class="section-subtitle">Pictures I took.</p>
-            <h1 id="photos-heading" class="section-title">Photos</h1>
+                        <h1 id="photos-heading" class="section-title">Photos</h1>
+            <p class="section-subtitle">Pictures I took.</p>
           </div>
         </div>
         <div class="food-grid" id="photo-grid"></div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Byron Russel <span class="muted">@byrnrssl_116367_4</span></p>
+      <p class="footer-copy-line muted">&copy; <span id="copyright-year">2026</span> Byron Russel</p>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
