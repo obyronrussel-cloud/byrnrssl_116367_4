@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Photos, videos and food orders from my sister's business." />
+  <title>Krazy Krunchy Chicken</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-name">Byron Russel</a>
+        <span class="brand-handle">@byrnrssl_116367_4</span>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="socials.html" class="nav-link">Socials</a></li>
+          <li><a href="photos.html" class="nav-link">Photos</a></li>
+          <li><a href="KKC.html" class="nav-link active" aria-current="page">KKC</a></li>
+        </ul>
+      </nav>
+
+<div class="header-actions">
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-only" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle light and dark theme" title="Switch theme">
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section" aria-labelledby="food-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 id="food-heading" class="section-title">Krazy Krunchy Chicken</h1>
+            <p class="section-subtitle">Craving something crispy, juicy, and flavorful? KKC is ready to satisfy your chicken wings cravings! </p>
+          </div>
+          <a id="order-button" class="btn-primary order-button" href="#" target="_blank" rel="noopener noreferrer">Order food</a>
+        </div>
+        <div class="food-grid" id="food-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="food.js"></script>
+  <script src="lightbox.js"></script>
+</body>
+</html>
