@@ -171,54 +171,6 @@ function applyTheme(theme) {
   }
 }
 
-/* Mobile Navigation & Active Scroll Highlighting */
-function initNavigation() {
-  const menuBtn = document.getElementById("mobile-menu-toggle");
-  const nav = document.getElementById("site-nav");
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  if (menuBtn && nav) {
-    menuBtn.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav?.classList.contains("open")) {
-      nav.classList.remove("open");
-      menuBtn?.setAttribute("aria-expanded", "false");
-      menuBtn?.focus();
-    }
-  });
-
-  const sections = document.querySelectorAll("main section[id]");
-  window.addEventListener(
-    "scroll",
-    () => {
-      let currentId = "home";
-      const scrollPos = window.scrollY + 120;
-      sections.forEach((sec) => {
-        if (scrollPos >= sec.offsetTop) {
-          currentId = sec.id;
-        }
-      });
-      navLinks.forEach((link) => {
-        const href = link.getAttribute("href");
-        if (href.startsWith("#")) link.classList.toggle("active", href === `#${currentId}`);
-      });
-    },
-    { passive: true }
-  );
-}
-
 /* Render 1: Hero & Quick Links */
 function renderHome() {
   const bioEl = document.getElementById("hero-bio");
@@ -406,7 +358,6 @@ function bindEvents() {
 /* Initialize Application */
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
-  initNavigation();
   renderHome();
   renderSocials();
   renderEmbeds();

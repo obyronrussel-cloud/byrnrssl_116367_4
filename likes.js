@@ -7,8 +7,8 @@
              Leave rank and role out for RPG and other games and the card stays plain.
    logo:     optional image URL for the logo (https://...), shown beside the title. */
 const GAMES = [
-  { platform: "PC", title: "Valorant", rank: "", role: "", logo: "" },
-  { platform: "Retro", title: "Pokemon", logo: "" },
+  { platform: "PC", title: "Valorant", rank: "Unranked", role: "Flex", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/1280px-Valorant_logo_-_pink_color_version.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
+  { platform: "Retro", title: "Pokemon", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Pokemon_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" },
 ];
 
 let gamesPlatform = "All";
