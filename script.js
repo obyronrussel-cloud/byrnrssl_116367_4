@@ -2,7 +2,7 @@ const SITE_CONFIG = {
   profile: {
     name: "Byron Russel",
     username: "byrnrssl_116367_4",
-    bio: "I play PC and retro games, archive the things I want to keep, and share a little of it all here.",
+    bio: "di ko alam ilalagay dito.",
     interests: [
       "PC Gaming",
       "Personal Archiving",
