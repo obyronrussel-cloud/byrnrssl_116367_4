@@ -6,8 +6,8 @@
    url:      optional link; shows a "Link" at the bottom right.
    image:    optional file name inside assets/likes/ (shown at the top of the card). */
 const GAMES = [
-  { platform: "PC", title: "Valorant", Rank: "Unranked", Role: "Iniator" },
-  { platform: "Retro", title: "Pokemon Fire Red", Hours Played: "", status: "Playing" },
+  { platform: "PC", title: "Valorant", note: "Eww Valorant", status: "Played" },
+  { platform: "Retro", title: "Pokemon", note: "I <3 Pokemon", status: "Played" },
 ];
    
    let gamesPlatform = "All";
