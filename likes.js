@@ -8,7 +8,7 @@
    logo:     optional image URL for the logo (https://...), shown beside the title. */
 const GAMES = [
   { platform: "PC", title: "Valorant", rank: "Unranked", role: "Flex", logo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/1280px-Valorant_logo_-_pink_color_version.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
-  { platform: "Retro", title: "Pokemon", logo: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4c020e26-b4ca-49cd-8174-5c2cb89c8780/dcxohjw-c4d8da4b-b183-4b73-b120-99aded2070b7.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi80YzAyMGUyNi1iNGNhLTQ5Y2QtODE3NC01YzJjYjg5Yzg3ODAvZGN4b2hqdy1jNGQ4ZGE0Yi1iMTgzLTRiNzMtYjEyMC05OWFkZWQyMDcwYjcucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Be34hUdWF52BWtYU_kJ6UNGTB98-fBYnRHyVNpgLiso" },
+  { platform: "Retro", title: "Pokemon FireRed", logo: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4c020e26-b4ca-49cd-8174-5c2cb89c8780/dcxohjw-c4d8da4b-b183-4b73-b120-99aded2070b7.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi80YzAyMGUyNi1iNGNhLTQ5Y2QtODE3NC01YzJjYjg5Yzg3ODAvZGN4b2hqdy1jNGQ4ZGE0Yi1iMTgzLTRiNzMtYjEyMC05OWFkZWQyMDcwYjcucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Be34hUdWF52BWtYU_kJ6UNGTB98-fBYnRHyVNpgLiso" },
 ];
 
 let gamesPlatform = "All";
