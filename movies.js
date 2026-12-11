@@ -33,11 +33,11 @@ function renderMovies() {
         const link = m.url && /^https?:/i.test(m.url)
           ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer">Open link &nearr;</a>`
           : "";
-        const hasStats = m.year || m.rating != null;
+       const hasStats = m.year || m.status;
         const stats = hasStats
           ? `<dl class="game-stats">
               <div><dt>Year</dt><dd>${escapeHTML(m.year || "-")}</dd></div>
-              <div><dt>My rating</dt><dd>${m.rating != null ? escapeHTML(m.rating) + "/10" : "-"}</dd></div>
+              <div><dt>Status</dt><dd>${escapeHTML(m.status || "-")}</dd></div>
             </dl>`
           : "";
         return `
