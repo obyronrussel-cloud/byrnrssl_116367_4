@@ -335,7 +335,7 @@ function renderEmbeds() {
           ${embedFrameHTML(item)}
           <div class="embed-footer">
             <span>${escapeHTML(item.note || item.platform)}</span>
-            <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Open original &nearr;</a>
+            <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Direct URL &nearr;</a>
           </div>`;
       } else {
         panel.innerHTML = ""; // unloads the embed and stops playback
