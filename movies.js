@@ -12,7 +12,7 @@ const MOVIES = [
     title: "Arcane: League of Legends",
     year: 2021,
     status: "Watched",
-    poster: "https://example.com/arcane-poster.jpg"
+    poster: "https://www.netflix.com/title/81435684"
   },
 ];
 
