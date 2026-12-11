@@ -276,6 +276,7 @@ main > .section:last-child { border-bottom: 0; }
 
 .game-header { border-bottom: 0; padding: 18px; }
 .game-logo { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; flex-shrink: 0; }
+.movie-poster { width: 44px; height: 64px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 .game-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0 18px 18px; }
 .game-stats > div { padding: 10px 12px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
 .game-stats dt { font-size: 0.8125rem; color: var(--text-muted); }
