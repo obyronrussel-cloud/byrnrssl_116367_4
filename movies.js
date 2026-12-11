@@ -9,7 +9,6 @@
    Leave year and status out and the card stays plain. */
 const MOVIES = [
   { type: "Series", genre: "Action", title: "Arcane: League of Legends", year: 2021, status: "Watched" },
-  { type: "Movies", genre: "Action", title: "Movie name", year: 2019, status: "Watched" },
 ];
 
 let moviesType = "All";
