@@ -244,7 +244,39 @@ function renderSocials() {
     .join("");
 }
 
-/* Render 4: Embedded Content */
+/* Render 4: Featured contents (dropdown rows, the embed loads when a row is opened) */
+function embedIconKey(platform) {
+  const p = String(platform).toLowerCase();
+  if (p.includes("youtube")) return "youtube";
+  return p in PLATFORM_ICONS ? p : "link";
+}
+
+function embedFrameHTML(item) {
+  if (item.type === "iframe") {
+    return `
+      <div class="embed-frame-wrapper ${item.aspect === "video" ? "aspect-video" : ""}">
+        <iframe
+          src="${escapeHTML(item.embedUrl)}"
+          title="${escapeHTML(item.title)}"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>`;
+  }
+  return `
+    <div class="embed-fallback-card">
+      <div>
+        <span class="embed-fallback-meta">${escapeHTML(item.meta || item.platform)}</span>
+        <p class="embed-fallback-desc">${escapeHTML(item.description)}</p>
+      </div>
+      <div class="project-links">
+        <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open on ${escapeHTML(item.platform)} &nearr;</a>
+        ${item.secondaryUrl ? `<a href="${escapeHTML(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Facebook Page &nearr;</a>` : ""}
+      </div>
+    </div>`;
+}
+
 function renderEmbeds() {
   const tabsEl = document.getElementById("embed-filter-tabs");
   const gridEl = document.getElementById("embeds-grid");
@@ -266,59 +298,50 @@ function renderEmbeds() {
       ? SITE_CONFIG.embeds
       : SITE_CONFIG.embeds.filter((e) => e.platform === state.embedCategory);
 
-  gridEl.innerHTML = filtered
-    .map((item) => {
-      let mediaHTML = "";
-      if (item.type === "iframe") {
-        mediaHTML = `
-          <div class="embed-frame-wrapper ${item.aspect === "video" ? "aspect-video" : ""}">
-            <iframe
-              src="${escapeHTML(item.embedUrl)}"
-              title="${escapeHTML(item.title)}"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-        `;
-      } else {
-        mediaHTML = `
-          <div class="embed-fallback-card">
-            <div>
-              <span class="embed-fallback-meta">${escapeHTML(item.meta || item.platform)}</span>
-              <p class="embed-fallback-desc">${escapeHTML(item.description)}</p>
-            </div>
-            <div class="project-links">
-              <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open on ${escapeHTML(item.platform)} &nearr;</a>
-              ${
-                item.secondaryUrl
-                  ? `<a href="${escapeHTML(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Facebook Page &nearr;</a>`
-                  : ""
-              }
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <article class="embed-card">
-          <div class="embed-header">
-            <div>
+  gridEl.className = "featured-list";
+  gridEl.innerHTML = filtered.length
+    ? filtered
+        .map(
+          (item, i) => `
+        <details class="featured-item" data-embed-index="${i}">
+          <summary class="featured-summary">
+            <span class="featured-icon">${PLATFORM_ICONS[embedIconKey(item.platform)]}</span>
+            <span class="featured-text">
               <span class="embed-platform-tag">${escapeHTML(item.platform)}</span>
-              <h3 class="embed-title">${escapeHTML(item.title)}</h3>
-            </div>
-          </div>
-          ${mediaHTML}
+              <span class="featured-title">${escapeHTML(item.title)}</span>
+            </span>
+            <span class="featured-toggle" aria-hidden="true">
+              <span class="featured-toggle-label"></span>
+              <svg class="featured-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="featured-panel"></div>
+        </details>`
+        )
+        .join("")
+    : `<div class="empty-state">Nothing featured yet.</div>`;
+
+  gridEl.querySelectorAll(".featured-item").forEach((details) => {
+    const item = filtered[Number(details.dataset.embedIndex)];
+    const panel = details.querySelector(".featured-panel");
+
+    details.addEventListener("toggle", () => {
+      if (details.open) {
+        // Only one preview at a time, so audio from another row stops
+        gridEl.querySelectorAll(".featured-item[open]").forEach((other) => {
+          if (other !== details) other.open = false;
+        });
+        panel.innerHTML = `
+          ${embedFrameHTML(item)}
           <div class="embed-footer">
             <span>${escapeHTML(item.note || item.platform)}</span>
             <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Open original &nearr;</a>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
+          </div>`;
+      } else {
+        panel.innerHTML = ""; // unloads the embed and stops playback
+      }
+    });
+  });
 }
 
 function renderFooter() {
