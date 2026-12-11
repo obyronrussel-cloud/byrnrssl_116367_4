@@ -7,9 +7,7 @@
    poster: optional image URL (https://...), shown beside the title.
    Leave year and rating out and the card stays plain. */
 const MOVIES = [
-  { genre: "Action", title: "Example Movie One", year: 2019, rating: 8 },
-  { genre: "Horror", title: "Example Movie Two", year: 2021, rating: 7, url: "https://www.imdb.com/" },
-  { genre: "Anime", title: "Example Movie Three" },
+  { genre: "Action Adventure", title: "Arcane: League of Legends ", year: 2021, status: "Finished" },,
 ];
 
 let moviesGenre = "All";
