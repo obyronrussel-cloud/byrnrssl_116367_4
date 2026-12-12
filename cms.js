@@ -64,12 +64,29 @@
         media = Object.assign(el("button", "food-zoom"), { type: "button" });
         media.setAttribute("aria-label", "Enlarge photo: " + text);
         media.setAttribute("aria-haspopup", "dialog");
-        media.append(Object.assign(el("img"), { src: safe(m.image), alt: text, loading: "lazy" }));
+        const img = Object.assign(el("img"), { src: safe(m.image), alt: text, loading: "lazy" });
+        img.dataset.desc = m.desc || "";
+        media.append(img);
       }
       fig.append(media, el("figcaption", "", text));
+      if (m.desc) fig.append(el("p", "section-subtitle", m.desc));
+      fig.dataset.category = (m.category || "").trim();
       return fig;
     });
     grid.replaceChildren(...(figures.length ? figures : [el("div", "empty-state", "Photos are coming soon.")]));
+    const names = [...new Set(figures.map((f) => f.dataset.category).filter(Boolean))];
+    if (!names.length) return;
+    const tabs = el("div", "filter-tabs");
+    tabs.style.marginBottom = "16px";
+    ["All", ...names].forEach((name, i) => {
+      const tab = Object.assign(el("button", i ? "filter-tab" : "filter-tab active", name), { type: "button" });
+      tab.onclick = () => {
+        tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === tab));
+        grid.replaceChildren(...figures.filter((f) => !i || f.dataset.category === name));
+      };
+      tabs.append(tab);
+    });
+    grid.before(tabs);
   }
 
   window.addEventListener("load", async () => {

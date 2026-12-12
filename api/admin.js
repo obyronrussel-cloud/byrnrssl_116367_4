@@ -68,8 +68,15 @@ module.exports = async (req, res) => {
     if (a === "save" || a === "publish") {
       const data = req.body;
       if (!data || typeof data !== "object" || JSON.stringify(data).length > 500000) return send(400, { error: "Invalid content." });
+      const images = (x) => JSON.stringify(x || {}).match(/https:[^"]+\/images\/upload[^"]+/g) || [];
+      const before = a === "publish" ? images([await read("published"), await read("draft")]) : [];
       await write("draft", data);
-      if (a === "publish") await write("published", data);
+      if (a === "publish") {
+        await write("published", data);
+        const kept = new Set(images(data));
+        const gone = [...new Set(before)].filter((u) => !kept.has(u));
+        if (gone.length) await del(gone).catch(console.error);
+      }
       return send(200, { ok: true });
     }
     if (a === "upload") {

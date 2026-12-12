@@ -26,7 +26,7 @@
     const thumb = thumbs[current].querySelector("img");
     image.src = thumb.getAttribute("src");
     image.alt = thumb.alt;
-    caption.textContent = `${thumb.alt} (${current + 1} of ${thumbs.length})`;
+    caption.textContent = `${[thumb.alt, thumb.dataset.desc].filter(Boolean).join(": ")} (${current + 1} of ${thumbs.length})`;
   }
 
   function open(index) {
