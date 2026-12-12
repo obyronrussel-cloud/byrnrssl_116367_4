@@ -42,10 +42,34 @@
         return li;
       }));
     }
+    gallery("food-grid", c.food);
+    gallery("photo-grid", c.photos);
+    const order = document.getElementById("order-button");
+    if (order && c.orderUrl) order.href = safe(c.orderUrl);
     if (c.socials) {
       SITE_CONFIG.socials = c.socials.map((s) => ({ ...s, id: s.platform.toLowerCase(), url: safe(s.url) }));
       renderSocials();
     }
+  }
+
+  function gallery(id, items) {
+    const grid = document.getElementById(id);
+    if (!grid || !items) return;
+    const figures = items.filter((m) => m.image).map((m) => {
+      const fig = el("figure", "food-item"), text = m.caption || "";
+      let media;
+      if (/\.(mp4|webm)$/i.test(m.image)) {
+        media = Object.assign(el("video"), { src: safe(m.image), controls: true, playsInline: true, preload: "metadata" });
+      } else {
+        media = Object.assign(el("button", "food-zoom"), { type: "button" });
+        media.setAttribute("aria-label", "Enlarge photo: " + text);
+        media.setAttribute("aria-haspopup", "dialog");
+        media.append(Object.assign(el("img"), { src: safe(m.image), alt: text, loading: "lazy" }));
+      }
+      fig.append(media, el("figcaption", "", text));
+      return fig;
+    });
+    grid.replaceChildren(...(figures.length ? figures : [el("div", "empty-state", "Photos are coming soon.")]));
   }
 
   window.addEventListener("load", async () => {

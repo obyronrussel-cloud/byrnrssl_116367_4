@@ -2,8 +2,7 @@
 (function initLightbox() {
   const grid = document.querySelector(".food-grid");
   if (!grid) return;
-  const thumbs = [...grid.querySelectorAll(".food-zoom")];
-  if (!thumbs.length) return;
+  let thumbs = [];
 
   const box = document.createElement("dialog");
   box.className = "food-lightbox";
@@ -22,6 +21,7 @@
   let touchStart = null;
 
   function show(index) {
+    thumbs = [...grid.querySelectorAll(".food-zoom")];
     current = (index + thumbs.length) % thumbs.length;
     const thumb = thumbs[current].querySelector("img");
     image.src = thumb.getAttribute("src");
@@ -53,7 +53,10 @@
     document.body.style.paddingRight = "";
   });
 
-  thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => open(i)));
+  grid.addEventListener("click", (e) => {
+    const thumb = e.target.closest(".food-zoom");
+    if (thumb) open([...grid.querySelectorAll(".food-zoom")].indexOf(thumb));
+  });
 
   box.addEventListener("click", (e) => {
     if (e.target.closest(".lb-prev")) show(current - 1);

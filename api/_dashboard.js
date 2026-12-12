@@ -49,11 +49,19 @@ function image(label, obj, key, current) {
     var f = file.files[0];
     if (!f) return;
     status.textContent = "Uploading…";
-    try { obj[key] = (await api("upload", f, f.type)).url; changed(); draw(); }
+    try {
+      if (f.size > 3500000 && f.type !== "image/gif") f = await shrink(f);
+      obj[key] = (await api("upload", f, f.type)).url; changed(); draw(); }
     catch (e) { status.textContent = e.message; }
   };
   return h("div", { className: "row" }, label, url ? h("img", { className: "thumb", src: url, alt: "" }) : "No image", file,
     button("Delete image", function () { obj[key] = ""; changed(); draw(); }));
+}
+async function shrink(f) {
+  var bmp = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+  var c = h("canvas", { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(function (done) { c.toBlob(done, "image/jpeg", 0.85); });
 }
 function group(title) { var g = h("fieldset", {}, h("legend", { textContent: title })); editor.append(g); return g; }
 function listEditor(title, items, keys, blank) {
@@ -91,6 +99,11 @@ function draw() {
     c.onchange = function () { p.hidden = p.hidden.filter(function (x) { return x !== i; }); if (!c.checked) p.hidden.push(i); changed(); };
     g.append(h("label", {}, c, " " + label));
   });
+  if (name === "KKC") {
+    group("Order button").append(field("Order link", data, "orderUrl", doc.orderUrl));
+    listEditor("Food photos", data.food, ["caption", "image"], { caption: "New item", image: "" });
+  }
+  if (name === "photos") listEditor("Photos", data.photos, ["caption", "image"], { caption: "New photo", image: "" });
   listEditor("Your added sections", p.blocks, ["heading", "body", "image"], { heading: "New section", body: "", image: "" });
   listEditor("Navigation links (all pages)", data.nav, ["label", "href"], { label: "New link", href: "/" });
   listEditor("Social media links", data.socials, ["platform", "username", "url"], { platform: "Website", username: "", url: "https://" });
@@ -111,6 +124,14 @@ function load() {
     };
     data.nav = data.nav || all(".nav-list a").map(function (a) { return { label: a.textContent.trim(), href: a.getAttribute("href") }; });
     data.socials = data.socials || w.eval("SITE_CONFIG.socials").map(function (s) { return { platform: s.platform, username: s.username, url: s.url }; });
+    var media = function (list, folder) {
+      return list.map(function (m) { return { caption: m.caption, image: "/assets/" + folder + "/" + encodeURIComponent(m.file) }; });
+    };
+    if (page.value === "KKC") {
+      data.food = data.food || media(w.eval("FOOD_MEDIA"), "food");
+      frame.original.orderUrl = w.eval("ORDER_URL");
+    }
+    if (page.value === "photos") data.photos = data.photos || media(w.eval("MY_PHOTOS"), "photos");
     draw();
   };
   frame.src = "/" + page.value + ".html?raw=1";
