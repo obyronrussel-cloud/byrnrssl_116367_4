@@ -12,7 +12,12 @@ fieldset .text-input{width:100%}
 iframe{width:100%;height:70vh;border:1px solid var(--border-strong);border-radius:12px}
 img.thumb{max-width:120px}
 .gallery{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
-.shot{width:100%;aspect-ratio:1;object-fit:cover}
+.shot{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.gallery .row{grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;padding:12px;border:1px solid var(--border-color);border-radius:12px}
+.gallery small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
+.gallery label{min-width:0}
+.gallery input[type=file]{display:block;width:100%;margin-top:4px}
+.gallery .bar{margin:4px 0 0}
 </style></head><body><main class="container">
 <div class="bar"><h1 class="section-title">Dashboard</h1>
 <select id="page" class="text-input" aria-label="Page"><option value="index">Home</option><option value="socials">Socials</option><option value="photos">Photos</option><option value="KKC">KKC</option></select>
