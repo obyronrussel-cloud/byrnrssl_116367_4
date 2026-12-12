@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin login</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main{min-height:100svh;display:grid;place-content:center;padding:24px}
+form{width:min(360px,calc(100vw - 48px));display:grid;gap:12px}
+form .text-input{width:100%}
+.pw{display:flex;gap:8px}
+#error{color:#e5484d;min-height:1.5em;margin:0}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("byrnrssl_theme")||"dark"}catch(e){}</script>
+</head>
+<body>
+<main>
+<form id="form">
+  <h1 class="section-title">Admin login</h1>
+  <label for="u">Username</label><input id="u" class="text-input" autocomplete="username" required>
+  <label for="p">Password</label>
+  <div class="pw"><input id="p" type="password" class="text-input" autocomplete="current-password" required><button type="button" id="show" class="btn-icon" aria-pressed="false">Show</button></div>
+  <p id="error" role="alert"></p>
+  <button class="btn-primary" id="go">Log in</button>
+  <a href="/">Back to website</a>
+</form>
+</main>
+<script>
+show.onclick = () => { const on = p.type === "password"; p.type = on ? "text" : "password"; show.textContent = on ? "Hide" : "Show"; show.setAttribute("aria-pressed", on); };
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  go.disabled = true; go.textContent = "Logging in…"; error.textContent = "";
+  try {
+    const r = await fetch("/api/admin?a=login", { method: "POST", headers: { "Content-Type": "application/json", "x-admin": "1" }, body: JSON.stringify({ username: u.value, password: p.value }) });
+    if (r.ok) return location.replace("/admin");
+    error.textContent = (await r.json()).error;
+  } catch { error.textContent = "Couldn't reach the server. Try again."; }
+  go.disabled = false; go.textContent = "Log in";
+};
+</script>
+</body>
+</html>
