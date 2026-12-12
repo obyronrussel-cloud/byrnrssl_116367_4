@@ -185,7 +185,7 @@ function load() {
       desc: (d.querySelector('meta[name="description"]') || {}).content,
       texts: all("main h1, main h2, main p").filter(function (n) { return !n.closest(".embeds-grid, .food-grid, .socials-grid, .featured-list"); })
         .map(function (n) { return { sel: path(n), value: n.textContent.trim(), label: n.tagName === "P" ? "Paragraph" : "Heading" }; }),
-      images: all(".avatar-frame img").map(function (n) { return { sel: path(n), value: n.getAttribute("src").replace(/^(?!http|\/)/, "/"), label: "Profile picture" }; }),
+      images: all(".avatar-frame img").map(function (n) { return { sel: path(n), value: n.getAttribute("src") && n.getAttribute("src").replace(/^(?!http|\/)/, "/"), label: "Profile picture" }; }),
       sections: all("main > section").map(function (n, i) { var t = n.querySelector("h1, h2"); return t ? t.textContent : "Section " + (i + 1); })
     };
     data.nav = data.nav || all(".nav-list a").map(function (a) { return { label: a.textContent.trim(), href: a.getAttribute("href") }; });
