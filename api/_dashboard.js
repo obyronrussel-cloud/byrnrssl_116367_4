@@ -15,7 +15,9 @@ img.thumb{max-width:120px}
 .shot{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .gallery .row{grid-template-columns:minmax(0,1fr);align-content:start;min-width:0;padding:12px;border:1px solid var(--border-color);border-radius:12px}
 .gallery small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)}
-.gallery label{min-width:0}
+.gallery label{display:block;min-width:0}
+.gallery .text-input{display:block;min-width:0;max-width:100%;margin-top:4px}
+.gallery textarea{resize:vertical}
 .gallery input[type=file]{display:block;width:100%;margin-top:4px}
 .gallery .bar{margin:4px 0 0}
 </style></head><body><main class="container">
