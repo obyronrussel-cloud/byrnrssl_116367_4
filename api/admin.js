@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const { put, list, del } = require("@vercel/blob");
+const seed = require("./_tracks");
 const dashboard = require("./_dashboard");
 
 const TTL = 8 * 3600, WINDOW = 15 * 60e3, MAX_FAILS = 5;
@@ -30,8 +31,18 @@ module.exports = async (req, res) => {
   const a = req.query.a;
   try {
     if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD || (env.SESSION_SECRET || "").length < 32)
-      if (a !== "content") return send(500, { error: "Admin environment variables are not set." });
+      if (a !== "content" && a !== "tracks") return send(500, { error: "Admin environment variables are not set." });
     if (a === "content") return send(200, (await read("published")) || {});
+    const tracks = async () => (await read("tracks")) || { categories: seed.categories, tracks: seed.tracks };
+    if (a === "tracks") {
+      const d = await tracks();
+      return send(200, { categories: d.categories, tracks: d.tracks.filter((t) => t.published) });
+    }
+    if (a === "tracks-page") {
+      if (!authed(req)) return res.writeHead(302, { Location: "/admin/login" }).end();
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.status(200).send(require("./_tracks-page"));
+    }
     if (a === "page") {
       if (!authed(req)) return res.writeHead(302, { Location: "/admin/login" }).end();
       res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -60,6 +71,7 @@ module.exports = async (req, res) => {
 
     if (!authed(req)) return send(401, { error: "Please log in again." });
     if (a === "draft") return send(200, (await read("draft")) || (await read("published")) || {});
+    if (a === "tracks-all") return send(200, await tracks());
     if (req.method !== "POST") return send(405, { error: "Method not allowed" });
     if (a === "logout") {
       res.setHeader("Set-Cookie", cookie("", 0));
@@ -78,6 +90,16 @@ module.exports = async (req, res) => {
         if (gone.length) await del(gone).catch(console.error);
       }
       return send(200, { ok: true });
+    }
+    if (a === "tracks-save") {
+      let next;
+      try { next = seed.clean(req.body); } catch (e) { return send(400, { error: e.message }); }
+      const urls = (d) => d.tracks.flatMap((t) => [t.photo, t.layout]).filter((u) => u && u.includes("/images/upload"));
+      const before = urls(await tracks()), kept = new Set(urls(next));
+      await write("tracks", next);
+      const gone = before.filter((u) => !kept.has(u));
+      if (gone.length) await del(gone).catch(console.error);
+      return send(200, next);
     }
     if (a === "upload") {
       const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" }[req.query.type];

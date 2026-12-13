@@ -25,7 +25,7 @@ img.thumb{max-width:120px}
 <select id="page" class="text-input" aria-label="Page"><option value="index">Home</option><option value="socials">Socials</option><option value="photos">Photos</option><option value="KKC">KKC</option></select>
 <button class="btn-icon" id="preview">Preview</button><button class="btn-icon" id="save">Save draft</button>
 <button class="btn-primary" id="publish">Publish</button><button class="btn-icon" id="logout">Log out</button>
-<a href="/">View website</a><span id="status" role="status"></span></div>
+<a class="btn-icon" href="/admin/tracks">Motorsports Tracks</a><a href="/">View website</a><span id="status" role="status"></span></div>
 <div class="bar"><button class="btn-icon" id="mkkc">KKC Photo Manager</button><button class="btn-icon" id="mphotos">Photos Tab Manager</button></div>
 <div id="editor"></div>
 <iframe id="frame" title="Page preview"></iframe>

@@ -1,0 +1,7 @@
+module.exports = String.raw`<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Manage tracks</title><link rel="stylesheet" href="/style.css"></head><body><main class="container">
+<h1 class="section-title">Motorsports Tracks</h1><p><a href="/admin">Back to dashboard</a> · <a href="/#tracks">View on home page</a> <span id="status" role="status"></span></p>
+<div class="track-filters"><input id="q" class="text-input" type="search" placeholder="Search" aria-label="Search"><select id="cat" class="text-input" aria-label="Category"><option value="">All categories</option></select><button id="add" class="btn-primary">Add circuit</button></div>
+<div class="track-scroll"><table class="track-table"><thead><tr><th>Circuit</th><th>Country</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section id="editor" hidden><div id="form" class="track-form"></div><p><button id="save" class="btn-primary">Save</button> <button id="show" class="btn-icon">Preview</button> <button id="cancel" class="btn-icon">Cancel</button></p><div id="preview"></div></section>
+<details><summary>Manage categories (one per line)</summary><textarea id="cats" class="text-input" rows="10"></textarea><button id="savecats" class="btn-icon">Save categories</button></details>
+</main><script src="/tracks.js"></script><script src="/tracks-admin.js"></script></body></html>`;
