@@ -30,7 +30,6 @@
     }
     const list = document.querySelector(".nav-list");
     if (c.nav && list) {
-      if (!c.nav.some((n) => n.href === "f1.html")) c.nav = [...c.nav, { label: "F1", href: "f1.html" }];
       const items = [...list.children];
       list.replaceChildren(...c.nav.map((n, i) => {
         const li = (items.find((x) => x.querySelector("a").getAttribute("href") === n.href) || items[i] || items[0]).cloneNode(true);
