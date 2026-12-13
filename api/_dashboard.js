@@ -172,8 +172,6 @@ function draw() {
   });
   listEditor("Your added sections", p.blocks, ["heading", "body", "image"], { heading: "New section", body: "", image: "" });
   listEditor("Navigation links (all pages)", data.nav, ["label", "href"], { label: "New link", href: "/" });
-  data.f1 = data.f1 || { overrides: [] };
-  listEditor("Formula 1 overrides and announcements (field: note, raceName, circuitName, country, locality, trackImage, FirstPractice, SecondPractice, ThirdPractice, SprintQualifying, Sprint, Qualifying, Race. Session values like 2027-03-07T12:00+08:00. Blank round = whole season)", data.f1.overrides, ["season", "round", "field", "value"], { season: "2027", round: "", field: "note", value: "" });
   listEditor("Social media links", data.socials, ["platform", "username", "url"], { platform: "Website", username: "", url: "https://" });
 }
 // Read the page without overrides, to list what can be edited.
