@@ -421,3 +421,20 @@ html.lightbox-open { overflow: hidden; }
   .lb-image { max-width: calc(100vw - 152px); max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); }
   .lb-prev, .lb-next { top: calc(50% - 24px); bottom: auto; }
 }
+
+/* Formula 1 */
+.f1-page h2 { margin-top: 32px; }
+.f1-next { border-left: 4px solid #e10600; padding-left: 16px; margin: 24px 0; }
+.f1-next h2 { margin: 0; font-size: clamp(1.75rem, 5vw, 3rem); font-style: italic; }
+.f1-count { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.f1-scroll { overflow-x: auto; }
+.f1-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.f1-table th, .f1-table td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border-color); }
+.f1-table tr:hover td { background: var(--bg-tertiary); }
+.f1-table a { text-decoration: underline; }
+.f1-team { border-left: 3px solid var(--team); padding-left: 8px; }
+.f1-note { background: var(--bg-tertiary); padding: 10px 14px; border-radius: var(--radius-sm); }
+.f1-track { max-height: 360px; }
+.f1-skeleton { height: 320px; margin: 24px 0; border-radius: var(--radius-md); background: var(--bg-tertiary); animation: f1-pulse 1s infinite alternate; }
+@keyframes f1-pulse { to { opacity: 0.5; } }
+@media (max-width: 720px) { .nav-list { grid-template-columns: repeat(5, 1fr); } }
