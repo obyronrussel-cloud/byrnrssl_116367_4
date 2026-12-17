@@ -3,71 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Byron Russel's profile, featured videos and music, and the games he plays." />
-  <meta name="author" content="Byron Russel" />
-  <meta name="theme-color" content="#111113" />
-  <meta property="og:title" content="Byron Russel (@byrnrssl_116367_4)" />
-  <meta property="og:description" content="Profile details, social channels, and featured contents by Byron Russel (@byrnrssl_116367_4)." />
-  <meta property="og:type" content="website" />
-  <title>Home • Byron Russel (@byrnrssl_116367_4)</title>
+  <!-- Title, description, Open Graph tags, favicon and colours are all set by cms.js from the admin dashboard. -->
+  <title></title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
   <script>try{var t=localStorage.getItem("byrnrssl_theme");if(!t&&matchMedia("(prefers-color-scheme: light)").matches)t="light";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){}</script>
+  <!-- Hide the page until content has loaded, so visitors never see empty placeholders. -->
+  <script>document.documentElement.classList.add("cms-loading")</script>
+  <style>html.cms-loading body{visibility:hidden}</style>
+  <script src="content-defaults.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body data-page="home">
+  <a class="skip-link" href="#main-content" data-cms="site.skipLinkText"></a>
 
-  <!-- Top Navigation Header -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <div class="brand">
-        <a href="index.html" class="brand-name">Byron Russel</a>
-        <span class="brand-handle">@byrnrssl_116367_4</span>
-      </div>
-
-      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="index.html" class="nav-link active" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span class="nav-label">Home</span></a></li>
-          <li><a href="socials.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="nav-label">Socials</span></a></li>
-          <li><a href="photos.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg><span class="nav-label">Photos</span></a></li>
-          <li><a href="KKC.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8"/><path d="M5 3v6"/><path d="M9 3v6"/><path d="M17 21V3c-2.5 1.5-4 4.5-4 8h4"/></svg><span class="nav-label">KKC</span></a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="theme-toggle" class="btn-icon" aria-label="Toggle light and dark theme" title="Switch theme">
-          <span id="theme-label">Light</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- Header, navigation, brand and theme button are rendered by cms.js from content.site + content.nav -->
+  <header class="site-header" id="top"></header>
 
   <main id="main-content">
-    <!-- 1. HOME / OVERVIEW -->
-    <section id="home" class="section hero-section" aria-labelledby="hero-heading">
+    <!-- 1. HERO / OVERVIEW  (content: pages.home.hero) -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-heading" data-cms-visible="pages.home.hero.visible">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-avatar-col">
             <div class="avatar-frame">
-              <img src="" alt="Byron Russel profile avatar" width="240" height="240" hidden />
+              <img src="" alt="" data-cms-src="pages.home.hero.avatar" data-cms-alt="pages.home.hero.avatarAlt" width="240" height="240" hidden />
             </div>
-            <div class="status-badge">
+            <div class="status-badge" data-cms-visible="pages.home.hero.statusVisible">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Chronically online</span>
+              <span data-cms="pages.home.hero.status"></span>
             </div>
           </div>
 
           <div class="hero-content-col">
-            <h1 id="hero-heading" class="hero-title">Byron Russel</h1>
-            <p class="hero-username">byrnrssl_116367_4</p>
-            <p class="hero-bio" id="hero-bio"></p>
+            <h1 id="hero-heading" class="hero-title" data-cms="pages.home.hero.title"></h1>
+            <p class="hero-username" data-cms="pages.home.hero.username"></p>
+            <p class="hero-bio" id="hero-bio" data-cms="pages.home.hero.bio"></p>
 
             <div class="hero-meta-grid">
               <div class="meta-block">
-                <h2 class="meta-label">Current focus</h2>
-                <ul class="inline-tag-list" id="current-interests-list">
-                  <!-- Populated via SITE_CONFIG in script.js -->
-                </ul>
+                <h2 class="meta-label" data-cms="pages.home.hero.focusLabel"></h2>
+                <ul class="inline-tag-list" id="current-interests-list"></ul>
               </div>
             </div>
           </div>
@@ -75,13 +50,13 @@
       </div>
     </section>
 
-    <!-- 2. FEATURED CONTENTS (same feed as the Featured tab, set in script.js) -->
-    <section id="embeds" class="section" aria-labelledby="embeds-heading">
+    <!-- 2. FEATURED CONTENTS  (content: pages.home.embeds) -->
+    <section id="embeds" class="section" aria-labelledby="embeds-heading" data-cms-visible="pages.home.embeds.visible">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="embeds-heading" class="section-title">Featured contents</h2>
-            <p class="section-subtitle">Videos, playlists and podcasts worth a watch or a listen. Open one to preview it.</p>
+            <h2 id="embeds-heading" class="section-title" data-cms="pages.home.embeds.title"></h2>
+            <p class="section-subtitle" data-cms="pages.home.embeds.subtitle"></p>
           </div>
           <div class="filter-tabs" id="embed-filter-tabs" role="group" aria-label="Filter embedded content"></div>
         </div>
@@ -89,13 +64,13 @@
       </div>
     </section>
 
-    <!-- 3. MISCELLANEOUS (edit the list in likes.js) -->
-    <section id="likes" class="section" aria-labelledby="likes-heading">
+    <!-- 3. GAMES  (content: pages.home.games) -->
+    <section id="likes" class="section" aria-labelledby="likes-heading" data-cms-visible="pages.home.games.visible">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="likes-heading" class="section-title">Games</h2>
-            <p class="section-subtitle">Games I've played and other things I'm into.</p>
+            <h2 id="likes-heading" class="section-title" data-cms="pages.home.games.title"></h2>
+            <p class="section-subtitle" data-cms="pages.home.games.subtitle"></p>
           </div>
           <div class="filter-tabs" id="likes-filter-tabs" role="group" aria-label="Filter miscellaneous by category"></div>
         </div>
@@ -103,29 +78,43 @@
       </div>
     </section>
 
-    <!-- 4. MOVIES & SERIES WATCHED (edit the list in movies.js) -->
-    <section id="movies" class="section" aria-labelledby="movies-heading">
+    <!-- 4. MOVIES & SERIES  (content: pages.home.movies) -->
+    <section id="movies" class="section" aria-labelledby="movies-heading" data-cms-visible="pages.home.movies.visible">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2 id="movies-heading" class="section-title">Movies &amp; series watched</h2>
-            <p class="section-subtitle">Movies and shows I've watched and my current watch status.</p>
+            <h2 id="movies-heading" class="section-title" data-cms="pages.home.movies.title"></h2>
+            <p class="section-subtitle" data-cms="pages.home.movies.subtitle"></p>
           </div>
           <div class="filter-tabs" id="movies-filter-tabs" role="group" aria-label="Filter between movies and series"></div>
         </div>
         <div class="embeds-grid" id="movies-grid"></div>
       </div>
     </section>
-    <section id="tracks" class="section"><div class="container"><div class="section-header"><div><h2 class="section-title">My Favorite Tracks</h2><p class="section-subtitle">Famous circuits from around the world. Open one for the details.</p></div><div class="filter-tabs" id="t-tabs" role="group" aria-label="Filter tracks"></div></div><div id="tracks-root" aria-live="polite"><p>Loading circuits…</p></div></div><dialog id="track-dialog"><button id="t-close" type="button" class="btn-icon">Close</button><div id="track-detail"></div></dialog></section>
+
+    <!-- 5. FAVORITE TRACKS  (heading from pages.home.tracks; the circuits themselves are managed in /admin/tracks) -->
+    <section id="tracks" class="section" data-cms-visible="pages.home.tracks.visible">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-cms="pages.home.tracks.title"></h2>
+            <p class="section-subtitle" data-cms="pages.home.tracks.subtitle"></p>
+          </div>
+          <div class="filter-tabs" id="t-tabs" role="group" aria-label="Filter tracks"></div>
+        </div>
+        <div id="tracks-root" aria-live="polite"><p data-cms="ui.loadingCircuits"></p></div>
+      </div>
+      <dialog id="track-dialog"><button id="t-close" type="button" class="btn-icon" data-cms="ui.close"></button><div id="track-detail"></div></dialog>
+    </section>
   </main>
 
-  <!-- Toast notification for clipboard actions -->
+  <!-- Footer is rendered by cms.js when enabled in the admin (Footer tab) -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="cms.js"></script>
   <script src="script.js"></script>
   <script src="likes.js"></script>
   <script src="movies.js"></script>
-  <script src="cms.js"></script>
   <script src="tracks.js"></script>
 </body>
 </html>

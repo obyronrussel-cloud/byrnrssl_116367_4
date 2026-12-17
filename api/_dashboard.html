@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Served only to logged-in admins by api/admin.js (?a=page). The logic is in /admin-app.js. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site manager</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("byrnrssl_theme")||"dark"}catch(e){}</script>
+</head>
+<body class="admin loading">
+  <header class="topbar">
+    <button type="button" id="menu-toggle" class="btn icon menu-btn" aria-label="Toggle menu">☰</button>
+    <h1 class="brand">Site manager</h1>
+    <span id="status" class="chip" role="status" aria-live="polite">Loading…</span>
+    <div class="topbar-actions">
+      <button type="button" id="preview-toggle" class="btn" aria-pressed="false">Live preview</button>
+      <button type="button" id="discard" class="btn" title="Throw away unsaved edits">Discard changes</button>
+      <button type="button" id="reset" class="btn" title="Restore the original content">Reset to default</button>
+      <button type="button" id="save-draft" class="btn" title="Keep your work without publishing it">Save draft</button>
+      <button type="button" id="publish" class="btn primary" title="Save and publish (Ctrl/Cmd + S)">Save changes</button>
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button type="button" id="logout" class="btn ghost">Log out</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" id="tabs" aria-label="Sections"></nav>
+    <main class="editor">
+      <h2 id="panel-title" class="panel-title"></h2>
+      <div id="panel"></div>
+    </main>
+    <aside class="preview" aria-label="Live preview">
+      <div class="preview-bar">
+        <select id="preview-page" class="input" aria-label="Preview page">
+          <option value="home">Home</option><option value="socials">Socials</option><option value="photos">Photos</option><option value="kkc">KKC</option>
+        </select>
+        <button type="button" id="preview-refresh" class="btn small">Refresh</button>
+      </div>
+      <iframe id="frame" title="Page preview"></iframe>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-msg"></p>
+      <div class="dialog-actions">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn primary" id="confirm-ok" value="ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/content-defaults.js"></script>
+  <script src="/admin-app.js"></script>
+</body>
+</html>

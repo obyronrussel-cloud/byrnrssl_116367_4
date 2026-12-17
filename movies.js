@@ -1,16 +1,5 @@
-/* Movies & series watched. Add one object per entry.
-   type:   "Movies" or "Series" (controls the filter tabs; defaults to "Movies" if omitted).
-   genre:  optional category tag shown on the card, e.g. "Action", "Horror", "Anime".
-   title:  movie or series name.
-   year:   optional release year.
-   status: optional watch status, e.g. "Watched", "Watching", "Plan to Watch".
-   url:    optional link (trailer, review, IMDb); shows "Open link" at the bottom right.
-   poster: optional image URL (https://...), shown beside the title (falls back to a film logo if omitted).
-   Leave year and status out and the card stays plain. */
-const MOVIES = [
-  { type: "Series", genre: "Action", title: "Arcane: League of Legends", year: 2021, status: "Watched" },
-];
-
+/* Movies & series cards. Content comes from CMS: pages.home.movies.items
+   type = "Movies" | "Series" (drives the filter tabs). */
 let moviesType = "All";
 
 const MOVIE_FALLBACK_LOGO = `<div class="movie-poster movie-logo-fallback" aria-hidden="true">
@@ -31,31 +20,31 @@ function renderMovies() {
   const grid = document.getElementById("movies-grid");
   if (!tabs || !grid) return;
 
-  const types = ["All", "Movies", "Series"];
-  tabs.innerHTML = types.map((t) =>
-    `<button type="button" class="filter-tab ${t === moviesType ? "active" : ""}" data-movies-filter="${escapeHTML(t)}" aria-pressed="${t === moviesType}">${escapeHTML(t)}</button>`
+  const MOVIES = shown(content().pages.home.movies.items);
+  const labels = { All: ui("all"), Movies: ui("movies"), Series: ui("series") };
+  tabs.innerHTML = ["All", "Movies", "Series"].map((t) =>
+    `<button type="button" class="filter-tab ${t === moviesType ? "active" : ""}" data-movies-filter="${escapeHTML(t)}" aria-pressed="${t === moviesType}">${escapeHTML(labels[t])}</button>`
   ).join("");
 
-  const shown = moviesType === "All"
+  const list = moviesType === "All"
     ? MOVIES
     : MOVIES.filter((m) => (m.type || "Movies") === moviesType);
 
-  grid.innerHTML = shown.length
-    ? shown.map((m) => {
+  grid.innerHTML = list.length
+    ? list.map((m) => {
         const poster = m.poster && /^https?:/i.test(m.poster)
           ? `<img class="movie-poster" src="${escapeHTML(m.poster)}" alt="" width="44" height="64" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=MOVIE_FALLBACK_LOGO">`
           : MOVIE_FALLBACK_LOGO;
         const link = m.url && /^https?:/i.test(m.url)
-          ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer">Open link &nearr;</a>`
+          ? `<a href="${escapeHTML(m.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openLink"))} &nearr;</a>`
           : "";
-        const hasStats = m.year || m.status;
-        const stats = hasStats
+        const stats = (m.year || m.status)
           ? `<dl class="game-stats">
-              <div><dt>Year</dt><dd>${escapeHTML(m.year || "-")}</dd></div>
-              <div><dt>Status</dt><dd>${escapeHTML(m.status || "-")}</dd></div>
+              <div><dt>${escapeHTML(ui("year"))}</dt><dd>${escapeHTML(m.year || "-")}</dd></div>
+              <div><dt>${escapeHTML(ui("status"))}</dt><dd>${escapeHTML(m.status || "-")}</dd></div>
             </dl>`
           : "";
-        const tagLabel = [m.type || "Movies", m.genre].filter(Boolean).join(" • ");
+        const tagLabel = [labels[m.type || "Movies"] || m.type, m.genre].filter(Boolean).join(" \u2022 ");
         return `
         <article class="embed-card">
           <div class="embed-header game-header">
@@ -69,7 +58,7 @@ function renderMovies() {
           ${link ? `<div class="embed-footer"><span></span>${link}</div>` : ""}
         </article>`;
       }).join("")
-    : `<div class="empty-state">No entries here yet.</div>`;
+    : `<div class="empty-state">${escapeHTML(ui("emptyMovies"))}</div>`;
 }
 
 document.addEventListener("click", (e) => {
@@ -80,4 +69,4 @@ document.addEventListener("click", (e) => {
   document.querySelector("#movies-filter-tabs .filter-tab.active")?.focus();
 });
 
-renderMovies();
+window.CMS.ready.then(renderMovies);

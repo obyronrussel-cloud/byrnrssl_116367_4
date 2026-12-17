@@ -1,86 +1,9 @@
-const SITE_CONFIG = {
-  profile: {
-    name: "Byron Russel",
-    username: "byrnrssl_116367_4",
-    bio: "di ko alam ilalagay dito.",
-    interests: [
-      "PC Gaming",
-      "Retro Gaming"
-    ]
-  },
-  socials: [
-   {
-      id: "facebook",
-      platform: "Facebook",
-      username: "Makwento",
-      url: "https://www.facebook.com/MakwentoPH",
-    },
-    {
-      id: "instagram",
-      platform: "Instagram",
-      username: "@byrnrssl_116367_4",
-      url: "https://www.instagram.com/byrnrssl_116367_4",
-    },
-
-    {
-      id: "twitch",
-      platform: "Twitch",
-      username: "@byrnrssl_116367_4",
-      url: "https://www.twitch.tv/byrnrssl_116367_4",
-    },
-    {
-      id: "spotify",
-      platform: "Spotify",
-      username: "@byrnrssl__",
-      url: "https://open.spotify.com/user/byrnrssl__",
-
-    },
-    {
-      id: "tiktok",
-      platform: "TikTok",
-      username: "@byrnrssl_116367_4",
-url: "https://www.tiktok.com/@byrnrssl_116367_4",
-    },
-  ],
-
-  /* Embedded Content & Quick Access Feeds */
-  embeds: [
-{ id: "fb-reel-1361680915891301",
-      platform: "Facebook",
-      title: "Featured Makwento Reel",
-      type: "iframe",
-      aspect: "video",
-      embedUrl: "https://www.facebook.com/plugins/video.php?height=1080&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1361680915891301%2F&show_text=false&width=1080&t=0",
-      fallbackUrl: "https://www.facebook.com/reel/1361680915891301",
-    },
-{ id: "youtube-featured",
-      platform: "YouTube",
-      title: "Featured Chambalero Content",
-      type: "iframe",
-      aspect: "video",
-      embedUrl: "https://www.youtube.com/embed/P0LRpN38_fg?si=RSFrvSeqvxmjkzR-",
-      fallbackUrl: "https://youtu.be/P0LRpN38_fg?si=4e7pDs8E-VJopApI",
-    },
-    {
-      id: "youtube-playlist",
-      platform: "Youtube Music",
-      title: "Featured YT Music Playlist",
-      type: "iframe",
-      aspect: "standard",
-      embedUrl: "https://www.youtube.com/embed/videoseries?list=PLf36Kj2eVO1c",
-      fallbackUrl: "https://music.youtube.com/playlist?list=PLf36Kj2eVO1c",
-    },
-    {
-      id: "spotify-playlist",
-      platform: "Spotify",
-      title: "Top Podcast // 2026 Spotify Wrapped",
-      type: "iframe",
-      aspect: "standard",
-      embedUrl: "https://open.spotify.com/embed/show/0ZJRL9GoGYZIwRVa7Fd2KA?utm_source=generator&si=5960eec797d541ad",
-      fallbackUrl: "https://open.spotify.com/show/0ZJRL9GoGYZIwRVa7Fd2KA",
-    }
-  ]
-};
+/* ==========================================================================
+   script.js  —  Shared page logic (theme toggle, toasts, renderers).
+   NO site content lives here any more: every string, link and image is read
+   from the central content object through window.CMS (see cms.js and
+   content-defaults.js).
+   ========================================================================== */
 
 /* Crisp Inline SVG Icons for Recognized Platforms */
 const PLATFORM_ICONS = {
@@ -98,11 +21,16 @@ const PLATFORM_ICONS = {
   link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`
 };
 
-/* Application State */
+/* Application State (UI only, not content) */
 const state = {
   socialQuery: "",
   embedCategory: "All"
 };
+
+/* Shortcuts into the central content object */
+const content = () => window.CMS.content;
+const ui = (key) => window.CMS.ui(key);
+const shown = (list) => (list || []).filter(window.CMS.visible);
 
 /* Utility: Escape text to prevent injection */
 function escapeHTML(str) {
@@ -110,6 +38,9 @@ function escapeHTML(str) {
   div.textContent = String(str ?? "");
   return div.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
+
+/* Utility: only allow http(s) URLs where an absolute external link is expected */
+const safeUrl = (u) => (window.CMS.safeHref(u));
 
 /* Utility: Show temporary toast feedback */
 let toastTimer = null;
@@ -136,11 +67,11 @@ async function copyToClipboard(text, label = "Copied to clipboard") {
     tempInput.select();
     const ok = document.execCommand("copy");
     document.body.removeChild(tempInput);
-    showToast(ok ? label : "Couldn't copy the link");
+    showToast(ok ? label : ui("copyFailed"));
   }
 }
 
-/* Theme Handling */
+/* Theme Handling (visitor's light/dark choice; colours themselves come from the CMS) */
 function readTheme() {
   try { return localStorage.getItem("byrnrssl_theme"); } catch { return null; }
 }
@@ -148,8 +79,7 @@ function readTheme() {
 function initTheme() {
   const savedTheme = readTheme();
   const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-  const initialTheme = savedTheme || (prefersLight ? "light" : "dark");
-  applyTheme(initialTheme);
+  applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
 
   const toggleBtn = document.getElementById("theme-toggle");
   if (toggleBtn) {
@@ -165,66 +95,50 @@ function initTheme() {
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   const label = document.getElementById("theme-label");
-  if (label) {
-    label.textContent = theme === "dark" ? "Light" : "Dark";
-  }
+  if (label) label.textContent = theme === "dark" ? ui("themeLight") : ui("themeDark");
 }
 
-/* Render 1: Hero & Quick Links */
+/* Render 1: Hero (text/avatar/status are bound by data-cms attributes; lists are drawn here) */
 function renderHome() {
-  const bioEl = document.getElementById("hero-bio");
-  if (bioEl) bioEl.textContent = SITE_CONFIG.profile.bio;
-
+  const hero = content().pages.home.hero;
   const interestsEl = document.getElementById("current-interests-list");
   if (interestsEl) {
-    interestsEl.innerHTML = SITE_CONFIG.profile.interests
-      .map((item) => `<li>${escapeHTML(item)}</li>`)
-      .join("");
-  }
-
-  const quickSocialsEl = document.getElementById("quick-socials-list");
-  if (quickSocialsEl) {
-    const featuredSocials = SITE_CONFIG.socials.filter((s) => s.featured);
-    quickSocialsEl.innerHTML = featuredSocials
-      .map(
-        (s) => `
-        <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="quick-social-chip" aria-label="${escapeHTML(s.platform)}">
-          ${PLATFORM_ICONS[s.id] || PLATFORM_ICONS.link}
-          <span>${escapeHTML(s.platform)}</span>
-        </a>
-      `
-      )
-      .join("");
+    const tags = (hero.interests || []).filter(Boolean);
+    interestsEl.innerHTML = tags.map((item) => `<li>${escapeHTML(item)}</li>`).join("");
+    const block = interestsEl.closest(".hero-meta-grid");
+    if (block) block.hidden = !tags.length;
   }
 }
 
-/* Render 3: Social Media Directory */
+/* Render 2: Social Media Directory */
 function renderSocials() {
   const grid = document.getElementById("socials-grid");
   if (!grid) return;
 
   const q = state.socialQuery.trim().toLowerCase();
-  const filtered = SITE_CONFIG.socials.filter(
+  const filtered = shown(content().pages.socials.items).filter(
     (s) =>
-      s.platform.toLowerCase().includes(q) ||
-      s.username.toLowerCase().includes(q) ||
+      (s.platform || "").toLowerCase().includes(q) ||
+      (s.username || "").toLowerCase().includes(q) ||
       (s.description || "").toLowerCase().includes(q)
   );
 
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state">No social platforms match "${escapeHTML(state.socialQuery)}".</div>`;
+    grid.innerHTML = `<div class="empty-state">${escapeHTML(ui("noSocialMatch"))} "${escapeHTML(state.socialQuery)}".</div>`;
     return;
   }
 
   grid.innerHTML = filtered
-    .map(
-      (s) => `
+    .map((s) => {
+      const url = safeUrl(s.url);
+      const icon = PLATFORM_ICONS[s.icon || String(s.platform).toLowerCase()] || PLATFORM_ICONS.link;
+      return `
       <article class="social-card">
         <div>
           <div class="social-card-top">
             <div class="social-identity">
               <div class="social-icon-box">
-                ${PLATFORM_ICONS[s.id] || PLATFORM_ICONS.link}
+                ${icon}
               </div>
               <div>
                 <h3 class="social-platform">${escapeHTML(s.platform)}</h3>
@@ -235,16 +149,16 @@ function renderSocials() {
           ${s.description ? `<p class="social-desc">${escapeHTML(s.description)}</p>` : ""}
         </div>
         <div class="social-actions">
-          <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open profile &nearr;</a>
-          <button type="button" class="btn-copy" data-copy-url="${escapeHTML(s.url)}" data-platform="${escapeHTML(s.platform)}">Copy link</button>
+          <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(ui("openProfile"))} &nearr;</a>
+          <button type="button" class="btn-copy" data-copy-url="${escapeHTML(url)}" data-platform="${escapeHTML(s.platform)}">${escapeHTML(ui("copyLink"))}</button>
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join("");
 }
 
-/* Render 4: Featured contents (dropdown rows, the embed loads when a row is opened) */
+/* Render 3: Featured contents (dropdown rows, the embed loads when a row is opened) */
 function embedIconKey(platform) {
   const p = String(platform).toLowerCase();
   if (p.includes("youtube")) return "youtube";
@@ -252,7 +166,7 @@ function embedIconKey(platform) {
 }
 
 function embedFrameHTML(item) {
-  if (item.type === "iframe") {
+  if (item.type !== "link" && /^https:\/\//i.test(item.embedUrl || "")) {
     return `
       <div class="embed-frame-wrapper ${item.aspect === "video" ? "aspect-video" : ""}">
         <iframe
@@ -271,8 +185,8 @@ function embedFrameHTML(item) {
         <p class="embed-fallback-desc">${escapeHTML(item.description)}</p>
       </div>
       <div class="project-links">
-        <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Open on ${escapeHTML(item.platform)} &nearr;</a>
-        ${item.secondaryUrl ? `<a href="${escapeHTML(item.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link">Facebook Page &nearr;</a>` : ""}
+        <a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(ui("openOn"))} ${escapeHTML(item.platform)} &nearr;</a>
+        ${item.secondaryUrl ? `<a href="${escapeHTML(safeUrl(item.secondaryUrl))}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(item.secondaryLabel || item.secondaryUrl)} &nearr;</a>` : ""}
       </div>
     </div>`;
 }
@@ -282,12 +196,14 @@ function renderEmbeds() {
   const gridEl = document.getElementById("embeds-grid");
   if (!tabsEl || !gridEl) return;
 
-  const platforms = ["All", ...new Set(SITE_CONFIG.embeds.map((e) => e.platform))];
+  const embeds = shown(content().pages.home.embeds.items);
+  const allLabel = ui("all");
+  const platforms = ["All", ...new Set(embeds.map((e) => e.platform))];
   tabsEl.innerHTML = platforms
     .map(
       (p) => `
       <button type="button" class="filter-tab ${state.embedCategory === p ? "active" : ""}" data-embed-filter="${escapeHTML(p)}" aria-pressed="${state.embedCategory === p}">
-        ${escapeHTML(p)}
+        ${escapeHTML(p === "All" ? allLabel : p)}
       </button>
     `
     )
@@ -295,8 +211,8 @@ function renderEmbeds() {
 
   const filtered =
     state.embedCategory === "All"
-      ? SITE_CONFIG.embeds
-      : SITE_CONFIG.embeds.filter((e) => e.platform === state.embedCategory);
+      ? embeds
+      : embeds.filter((e) => e.platform === state.embedCategory);
 
   gridEl.className = "featured-list";
   gridEl.innerHTML = filtered.length
@@ -319,7 +235,7 @@ function renderEmbeds() {
         </details>`
         )
         .join("")
-    : `<div class="empty-state">Nothing featured yet.</div>`;
+    : `<div class="empty-state">${escapeHTML(ui("emptyFeatured"))}</div>`;
 
   gridEl.querySelectorAll(".featured-item").forEach((details) => {
     const item = filtered[Number(details.dataset.embedIndex)];
@@ -335,7 +251,7 @@ function renderEmbeds() {
           ${embedFrameHTML(item)}
           <div class="embed-footer">
             <span>${escapeHTML(item.note || item.platform)}</span>
-            <a href="${escapeHTML(item.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Open original &nearr;</a>
+            <a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openOriginal"))} &nearr;</a>
           </div>`;
       } else {
         panel.innerHTML = ""; // unloads the embed and stops playback
@@ -344,9 +260,47 @@ function renderEmbeds() {
   });
 }
 
-function renderFooter() {
-  const yearEl = document.getElementById("copyright-year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+/* Shared gallery renderer (KKC + Photos pages). Items: {image, alt, caption, desc, category, visible} */
+function renderGallery(gridId, items, emptyText) {
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || "", textContent: text || "" });
+
+  const figures = shown(items).filter((m) => window.CMS.safeSrc(m.image)).map((m) => {
+    const fig = el("figure", "food-item"), text = m.caption || "", src = window.CMS.safeSrc(m.image);
+    let media;
+    if (/\.(mp4|webm)(\?.*)?$/i.test(src)) {
+      media = Object.assign(el("video"), { src, controls: true, playsInline: true, preload: "metadata" });
+    } else {
+      media = Object.assign(el("button", "food-zoom"), { type: "button" });
+      media.setAttribute("aria-label", "Enlarge photo: " + text);
+      media.setAttribute("aria-haspopup", "dialog");
+      const img = Object.assign(el("img"), { src, alt: m.alt || text, loading: "lazy" });
+      img.dataset.desc = m.desc || "";
+      media.append(img);
+    }
+    fig.append(media, el("figcaption", "", text));
+    if (m.desc) fig.append(el("p", "section-subtitle", m.desc));
+    fig.dataset.category = (m.category || "").trim();
+    return fig;
+  });
+
+  grid.previousElementSibling?.classList.contains("filter-tabs") && grid.previousElementSibling.remove();
+  grid.replaceChildren(...(figures.length ? figures : [el("div", "empty-state", emptyText || "")]));
+
+  const names = [...new Set(figures.map((f) => f.dataset.category).filter(Boolean))];
+  if (!names.length) return;
+  const tabs = el("div", "filter-tabs");
+  tabs.style.marginBottom = "16px";
+  [ui("all"), ...names].forEach((name, i) => {
+    const tab = Object.assign(el("button", i ? "filter-tab" : "filter-tab active", name), { type: "button" });
+    tab.onclick = () => {
+      tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === tab));
+      grid.replaceChildren(...figures.filter((f) => !i || f.dataset.category === name));
+    };
+    tabs.append(tab);
+  });
+  grid.before(tabs);
 }
 
 /* Interactive Event Listeners */
@@ -364,7 +318,7 @@ function bindEvents() {
     if (copySocialBtn) {
       const url = copySocialBtn.getAttribute("data-copy-url");
       const platform = copySocialBtn.getAttribute("data-platform");
-      copyToClipboard(url, `Copied ${platform} link`);
+      copyToClipboard(url, `${ui("copiedPrefix")} ${platform}`);
       return;
     }
 
@@ -377,12 +331,13 @@ function bindEvents() {
   });
 }
 
-/* Initialize Application */
-document.addEventListener("DOMContentLoaded", () => {
+/* Initialize once the central content is ready */
+window.CMS.ready.then(() => {
   initTheme();
   renderHome();
   renderSocials();
   renderEmbeds();
-  renderFooter();
+  const search = document.getElementById("social-search");
+  if (search) search.hidden = content().pages.socials.searchVisible === false;
   bindEvents();
 });

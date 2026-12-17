@@ -1,1 +1,8 @@
-{"rewrites":[{"source":"/admin/tracks","destination":"/api/admin?a=tracks-page"},{"source":"/admin","destination":"/api/admin?a=page"},{"source":"/admin/login","destination":"/admin-login.html"}]}
+{
+  "functions": { "api/admin.js": { "includeFiles": "api/_dashboard.html" } },
+  "rewrites": [
+    { "source": "/admin/tracks", "destination": "/api/admin?a=tracks-page" },
+    { "source": "/admin", "destination": "/api/admin?a=page" },
+    { "source": "/admin/login", "destination": "/admin-login.html" }
+  ]
+}

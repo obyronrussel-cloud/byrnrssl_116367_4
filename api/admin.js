@@ -79,7 +79,8 @@ module.exports = async (req, res) => {
     }
     if (a === "save" || a === "publish") {
       const data = req.body;
-      if (!data || typeof data !== "object" || JSON.stringify(data).length > 500000) return send(400, { error: "Invalid content." });
+      // Content is one JSON document (see content-defaults.js). To move to a database, replace read()/write() above.
+      if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 2 || JSON.stringify(data).length > 1000000) return send(400, { error: "Invalid content." });
       const images = (x) => JSON.stringify(x || {}).match(/https:[^"]+\/images\/upload[^"]+/g) || [];
       const before = a === "publish" ? images([await read("published"), await read("draft")]) : [];
       await write("draft", data);

@@ -434,3 +434,13 @@ html.lightbox-open { overflow: hidden; }
 .track-form { display: grid; gap: 10px; }
 .track-form .text-input { display: block; width: 100%; }
 .track-text { white-space: pre-line; }
+
+/* ==========================================================================
+   Additions for CMS-managed elements (appended; nothing above was changed)
+   ========================================================================== */
+.brand-logo { height: 28px; width: auto; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.cms-pre { white-space: pre-line; }
+.cms-custom-img { max-width: 100%; margin-top: 16px; border-radius: 12px; }
+.cms-custom-btn { display: inline-flex; margin-top: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; color: var(--text-secondary); }
+.footer-links a:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
