@@ -119,3 +119,21 @@ dialog#confirm h2 { margin: 0 0 8px; font-size: 1.15rem; } dialog#confirm p { ma
   .topbar-actions { margin-left: 0; width: 100%; }
   .image-field { flex-direction: column; }
 }
+
+/* Featured Contents Manager (admin-featured.js) */
+.fm-form { padding: 16px; margin-top: 14px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+.fm-form h4, .fm-list h4 { margin: 0 0 4px; font-size: .95rem; }
+.fm-form .row-btns { margin-top: 14px; }
+.fm-error { min-height: 1.3em; margin: 10px 0 0; color: #e5484d; font-size: .875rem; }
+.fm-list { margin-top: 22px; }
+.fm-row { display: flex; align-items: center; gap: 12px; padding: 10px; margin-top: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+.fm-row.is-hidden { opacity: .6; }
+.fm-row.is-editing { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.fm-thumb { flex: none; width: 72px; height: 48px; display: grid; place-items: center; overflow: hidden; border-radius: 6px; background: var(--bg-tertiary); font-size: .7rem; }
+.fm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.fm-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-meta { font-size: .8rem; color: var(--text-secondary); }
+.fm-url { font-size: .75rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+@media (max-width: 720px) { .fm-row { flex-wrap: wrap; } .fm-actions { width: 100%; justify-content: flex-start; } }

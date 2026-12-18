@@ -19,6 +19,7 @@
   var state = { data: null, saved: null, tab: "site", dirty: false, busy: false, preview: false, previewPage: "home", online: true };
   var openItems = new WeakMap();            // remembers which list items are expanded
   var previewTimer = null;
+  var panelHooks = {};                      // tabId -> [fn(data)] registered through window.AdminCMS.before()
 
   /* ------------------------------------------------------------------ DOM */
   function h(tag, attrs) {
@@ -153,12 +154,13 @@
   }
 
   /* ---- images: URL input + upload + clear + live preview ---------------- */
-  function imageControl(obj, k) {
+  function imageControl(obj, k, notify) {
+    notify = notify || touch;
     var url = h("input", { type: "text", class: "input", placeholder: "https://… or /assets/…" });
     var prev = h("div", { class: "img-prev" });
     var file = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", hidden: true });
     var up = btn("Upload", function () { file.click(); }, "small");
-    var clear = btn("Clear", function () { obj[k] = ""; url.value = ""; paint(); touch(); }, "small ghost");
+    var clear = btn("Clear", function () { obj[k] = ""; url.value = ""; paint(); notify(); }, "small ghost");
     function paint() {
       prev.replaceChildren();
       var u = (obj[k] || "").trim();
@@ -169,11 +171,11 @@
       prev.append(m);
     }
     url.value = obj[k] || "";
-    url.oninput = function () { obj[k] = url.value.trim(); paint(); touch(); };
+    url.oninput = function () { obj[k] = url.value.trim(); paint(); notify(); };
     file.onchange = function () {
       var f = file.files[0]; if (!f) return;
       up.disabled = true; up.textContent = "Uploading…";
-      uploadFile(f).then(function (u) { obj[k] = url.value = u; paint(); touch(); toast("Image uploaded"); })
+      uploadFile(f).then(function (u) { obj[k] = url.value = u; paint(); notify(); toast("Image uploaded"); })
         .catch(function (e) { toast(e.message, "error"); })
         .then(function () { up.disabled = false; up.textContent = "Upload"; file.value = ""; });
     };
@@ -323,7 +325,7 @@
         F.sel("type", "Display as", [{ v: "iframe", l: "Embedded player" }, { v: "link", l: "Link card (no embed)" }]),
         F.sel("aspect", "Player shape", [{ v: "video", l: "Video (16:9)" }, { v: "standard", l: "Standard (playlist / audio)" }]),
         F.url("embedUrl", "Embed URL (the provider’s /embed address, https only)", { wide: true }),
-        F.url("fallbackUrl", "Original link (“Open original”)", { wide: true }),
+        F.url("fallbackUrl", "Direct URL link (button label is editable in Small labels)", { wide: true }),
         F.text("note", "Footer note (optional)"), F.text("meta", "Link-card label (link cards only)"),
         F.area("description", "Link-card description (link cards only)", { rows: 2, wide: true }),
         F.url("secondaryUrl", "Second link URL (link cards only)"), F.text("secondaryLabel", "Second link label")] },
@@ -465,10 +467,11 @@
     } },
     { id: "labels", label: "Small labels", group: "Site", build: function (d) {
       var c = card("Button & message text", "Little pieces of text used across the site.");
-      var nice = { all: "“All” filter tab", emptyFeatured: "Empty featured list", emptyGames: "Empty games list", emptyMovies: "Empty movies list", openOriginal: "“Open original” link",
+      var nice = { all: "“All” filter tab", emptyFeatured: "Empty featured list", emptyGames: "Empty games list", emptyMovies: "Empty movies list", openOriginal: "Featured player: direct link button",
         openLink: "“Open link” link", openProfile: "“Open profile” button", openOn: "“Open on …” prefix", copyLink: "“Copy link” button", copiedPrefix: "Toast: “Copied …”", copyFailed: "Toast: copy failed",
         noSocialMatch: "No search match message", currentRank: "Rank label", role: "Role label", unranked: "Default rank", flex: "Default role", year: "Year label", status: "Status label",
-        movies: "“Movies” tab", series: "“Series” tab", orderNotSet: "Toast: ordering not set up", loadingCircuits: "Tracks loading text", close: "Tracks dialog close button" };
+        movies: "“Movies” tab", series: "“Series” tab", orderNotSet: "Toast: ordering not set up", loadingCircuits: "Tracks loading text", close: "Tracks dialog close button",
+        featuredCreator: "Featured badge: creator", featuredVideo: "Featured badge: video", featuredSocial: "Featured badge: social link", newTab: "Featured card: “opens in a new tab” (screen readers)" };
       fields(c, d.ui, Object.keys(nice).map(function (k) { return F.text(k, nice[k]); }));
     } }
   ];
@@ -494,6 +497,7 @@
     $("panel").replaceChildren();
     $("panel-title").textContent = tab.label;
     renderNav();
+    (panelHooks[tab.id] || []).forEach(function (fn) { fn(state.data); });
     tab.build(state.data);
     // the live preview jumps to the page you're editing
     var map = { socials: "socials", photos: "photos", kkc: "kkc" }, target = map[tab.id] || "home";
@@ -551,6 +555,14 @@
   window.addEventListener("hashchange", function () { var t = location.hash.slice(1); if (t !== state.tab && TABS.some(function (x) { return x.id === t; })) { state.tab = t; render(); } });
   $("menu-toggle").onclick = function () { document.body.classList.toggle("menu-open"); };
   $("tabs").addEventListener("click", function () { document.body.classList.remove("menu-open"); });
+
+  /* Small API for add-on admin scripts (e.g. admin-featured.js). */
+  window.AdminCMS = {
+    SC: SC, state: state, h: h, btn: btn, card: card, imageControl: imageControl, move: move,
+    touch: touch, render: function () { var y = window.scrollY; render(); window.scrollTo(0, y); },
+    toast: toast, confirmDialog: confirmDialog,
+    before: function (tabId, fn) { (panelHooks[tabId] = panelHooks[tabId] || []).push(fn); }
+  };
 
   /* ---------------------------------------------------------------- boot */
   var wanted = location.hash.slice(1);

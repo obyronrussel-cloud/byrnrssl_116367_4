@@ -27,3 +27,10 @@ The document shape is `DEFAULTS` in `content-defaults.js` (`version: 2`).
 1. Add the default to `content-defaults.js` (regenerate or edit `DEFAULTS`).
 2. Show it on the page (`data-cms="…"` for simple text, or read it in a renderer).
 3. Add one `F.text("key","Label")` line to the right tab in `admin-app.js`.
+
+## Featured Contents Manager
+* Admin: **Featured contents** tab → *Featured Contents Manager* (`admin-featured.js`, styles in `admin.css`).
+* Public: cards render in `#featured-cards` (`featured.js`, styles `.fc-*` in `style.css`).
+* Data: `pages.home.embeds.cards[]` = `{ id, visible, type: creator|video|social, title, platform, url, description, imageUrl }`.
+* Server: `api/_featured.js` validates cards on every save (type, http(s) URL, lengths). Photos use the existing `?a=upload` endpoint;
+  photos no longer referenced are deleted from Blob storage on the next publish.

@@ -197,6 +197,7 @@ function renderEmbeds() {
   if (!tabsEl || !gridEl) return;
 
   const embeds = shown(content().pages.home.embeds.items);
+  if (!embeds.length && shown(content().pages.home.embeds.cards).length) { tabsEl.innerHTML = ""; gridEl.innerHTML = ""; return; } // cards only
   const allLabel = ui("all");
   const platforms = ["All", ...new Set(embeds.map((e) => e.platform))];
   tabsEl.innerHTML = platforms

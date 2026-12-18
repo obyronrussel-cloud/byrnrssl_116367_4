@@ -99,7 +99,7 @@
       "emptyFeatured": "Nothing featured yet.",
       "emptyGames": "Nothing here yet.",
       "emptyMovies": "No entries here yet.",
-      "openOriginal": "Open original",
+      "openOriginal": "Direct URL",
       "openLink": "Open link",
       "openProfile": "Open profile",
       "openOn": "Open on",
@@ -117,7 +117,11 @@
       "series": "Series",
       "orderNotSet": "Online ordering isn't set up yet",
       "loadingCircuits": "Loading circuits…",
-      "close": "Close"
+      "close": "Close",
+      "featuredCreator": "Creator",
+      "featuredVideo": "Video",
+      "featuredSocial": "Social Link",
+      "newTab": "opens in a new tab"
     },
     "pages": {
       "home": {
@@ -154,6 +158,7 @@
           "visible": true,
           "title": "Featured contents",
           "subtitle": "Videos, playlists and podcasts worth a watch or a listen. Open one to preview it.",
+          "cards": [],
           "items": [
             {
               "visible": true,
@@ -434,10 +439,13 @@
   function normalize(c) {
     (c.nav || []).forEach(function (n) { if (!n.id) n.id = uid(); });
     Object.keys(c.pages).forEach(function (k) { (c.pages[k].custom || []).forEach(function (b) { if (!b.id) b.id = uid(); }); });
+    ((c.pages.home.embeds || {}).cards || []).forEach(function (x) { if (!x.id) x.id = uid(); });
     var home = c.pages.home, valid = Object.keys(HOME_SECTIONS).concat((home.custom || []).map(function (b) { return b.id; }));
     var seen = {}, order = (home.order || []).filter(function (id) { if (seen[id] || valid.indexOf(id) < 0) return false; return (seen[id] = true); });
     valid.forEach(function (id) { if (!seen[id]) order.push(id); });
     home.order = order;
+    // One-time rename: the old default label "Open original" becomes "Direct URL" (edit it in Small labels any time).
+    if (c.ui && c.ui.openOriginal === "Open original") c.ui.openOriginal = "Direct URL";
     c.version = 2;
     return c;
   }
