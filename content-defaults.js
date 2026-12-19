@@ -158,6 +158,7 @@
           "visible": true,
           "title": "Featured contents",
           "subtitle": "Videos, playlists and podcasts worth a watch or a listen. Open one to preview it.",
+          "layout": "list",
           "cards": [],
           "items": [
             {

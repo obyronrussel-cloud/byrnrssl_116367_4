@@ -427,7 +427,7 @@
     } },
     { id: "featured", label: "Featured contents", group: "Home page", build: function (d) {
       var s = d.pages.home.embeds, c = card("Section text");
-      fields(c, s, [F.tog("visible", "Show this section"), F.text("title", "Title"), F.area("subtitle", "Subtitle", { rows: 2, wide: true })]);
+      fields(c, s, [F.tog("visible", "Show this section"), F.sel("layout", "Default layout", [{ v: "list", l: "List (accordion rows)" }, { v: "grid", l: "Grid (cards)" }]), F.text("title", "Title"), F.area("subtitle", "Subtitle", { rows: 2, wide: true })]);
       c = card("Videos, photos, playlists & podcasts", "Platform names become the filter tabs. Switch any item between Video, Photo, and Link card without creating a new entry.");
       listEditor(c, s.items, specs.embeds);
     } },

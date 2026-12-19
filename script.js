@@ -24,7 +24,8 @@ const PLATFORM_ICONS = {
 /* Application State (UI only, not content) */
 const state = {
   socialQuery: "",
-  embedCategory: "All"
+  embedCategory: "All",
+  embedLayout: null
 };
 
 /* Shortcuts into the central content object */
@@ -230,13 +231,62 @@ function embedFrameHTML(item) {
     </div>`;
 }
 
+function populateEmbedPanel(panel, item) {
+  const hasDirectUrl = !!String(item.fallbackUrl || "").trim() && safeUrl(item.fallbackUrl) !== "#";
+  const footerNote = item.note || item.platform || "";
+  const showFooter = footerNote || hasDirectUrl;
+  panel.innerHTML = `
+    ${embedFrameHTML(item)}
+    ${showFooter ? `<div class="embed-footer">
+      <span>${escapeHTML(footerNote)}</span>
+      ${hasDirectUrl ? `<a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openOriginal"))} &nearr;</a>` : ""}
+    </div>` : ""}`;
+  const photoImg = panel.querySelector(".featured-photo-img");
+  if (photoImg) {
+    photoImg.addEventListener("error", () => {
+      const fig = photoImg.closest(".featured-photo-figure");
+      if (fig) {
+        const box = document.createElement("div");
+        box.className = "embed-fallback-card";
+        const msg = document.createElement("p");
+        msg.className = "embed-fallback-desc";
+        msg.textContent = "This photo couldn't be loaded.";
+        box.append(msg);
+        fig.replaceWith(box);
+      }
+    });
+  }
+}
+
 function renderEmbeds() {
   const tabsEl = document.getElementById("embed-filter-tabs");
+  const layoutEl = document.getElementById("embed-layout-toggle");
   const gridEl = document.getElementById("embeds-grid");
   if (!tabsEl || !gridEl) return;
 
-  const embeds = shown(content().pages.home.embeds.items);
-  if (!embeds.length && shown(content().pages.home.embeds.cards).length) { tabsEl.innerHTML = ""; gridEl.innerHTML = ""; return; } // cards only
+  const embedsSection = content().pages.home.embeds;
+  const embeds = shown(embedsSection.items);
+  if (!embeds.length && shown(embedsSection.cards).length) {
+    tabsEl.innerHTML = "";
+    gridEl.innerHTML = "";
+    if (layoutEl) layoutEl.hidden = true;
+    return;
+  } // cards only
+
+  if (!state.embedLayout) {
+    state.embedLayout = embedsSection.layout === "grid" ? "grid" : "list";
+  }
+  const isGrid = state.embedLayout === "grid";
+
+  if (layoutEl) {
+    layoutEl.hidden = !embeds.length;
+    layoutEl.querySelectorAll("[data-embed-layout]").forEach((btn) => {
+      const active = btn.getAttribute("data-embed-layout") === state.embedLayout;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   const allLabel = ui("all");
   const platforms = ["All", ...new Set(embeds.map((e) => e.platform))];
   tabsEl.innerHTML = platforms
@@ -253,6 +303,33 @@ function renderEmbeds() {
     state.embedCategory === "All"
       ? embeds
       : embeds.filter((e) => e.platform === state.embedCategory);
+
+  if (isGrid) {
+    gridEl.className = "embeds-grid featured-grid";
+    gridEl.innerHTML = filtered.length
+      ? filtered
+          .map(
+            (item, i) => `
+          <article class="embed-card featured-card" data-embed-index="${i}">
+            <div class="embed-header">
+              <span class="featured-icon">${embedIconHTML(item.platform, item)}</span>
+              <div class="featured-text">
+                <span class="embed-platform-tag">${escapeHTML(item.platform)}</span>
+                <h3 class="embed-title">${escapeHTML(item.title)}</h3>
+              </div>
+            </div>
+            <div class="featured-card-body"></div>
+          </article>`
+          )
+          .join("")
+      : `<div class="empty-state">${escapeHTML(ui("emptyFeatured"))}</div>`;
+
+    gridEl.querySelectorAll(".featured-card").forEach((card) => {
+      const item = filtered[Number(card.dataset.embedIndex)];
+      populateEmbedPanel(card.querySelector(".featured-card-body"), item);
+    });
+    return;
+  }
 
   gridEl.className = "featured-list";
   gridEl.innerHTML = filtered.length
@@ -287,30 +364,7 @@ function renderEmbeds() {
         gridEl.querySelectorAll(".featured-item[open]").forEach((other) => {
           if (other !== details) other.open = false;
         });
-        const hasDirectUrl = !!String(item.fallbackUrl || "").trim() && safeUrl(item.fallbackUrl) !== "#";
-        const footerNote = item.note || item.platform || "";
-        const showFooter = footerNote || hasDirectUrl;
-        panel.innerHTML = `
-          ${embedFrameHTML(item)}
-          ${showFooter ? `<div class="embed-footer">
-            <span>${escapeHTML(footerNote)}</span>
-            ${hasDirectUrl ? `<a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openOriginal"))} &nearr;</a>` : ""}
-          </div>` : ""}`;
-        const photoImg = panel.querySelector(".featured-photo-img");
-        if (photoImg) {
-          photoImg.addEventListener("error", () => {
-            const fig = photoImg.closest(".featured-photo-figure");
-            if (fig) {
-              const box = document.createElement("div");
-              box.className = "embed-fallback-card";
-              const msg = document.createElement("p");
-              msg.className = "embed-fallback-desc";
-              msg.textContent = "This photo couldn't be loaded.";
-              box.append(msg);
-              fig.replaceWith(box);
-            }
-          });
-        }
+        populateEmbedPanel(panel, item);
       } else {
         panel.innerHTML = ""; // unloads the embed and stops playback
       }
@@ -384,7 +438,15 @@ function bindEvents() {
     if (embedTab) {
       state.embedCategory = embedTab.getAttribute("data-embed-filter");
       renderEmbeds();
-      document.querySelector('.filter-tab.active')?.focus();
+      document.querySelector('#embed-filter-tabs .filter-tab.active')?.focus();
+      return;
+    }
+
+    const layoutTab = e.target.closest("[data-embed-layout]");
+    if (layoutTab) {
+      state.embedLayout = layoutTab.getAttribute("data-embed-layout") === "grid" ? "grid" : "list";
+      renderEmbeds();
+      document.querySelector('#embed-layout-toggle .filter-tab.active')?.focus();
     }
   });
 }

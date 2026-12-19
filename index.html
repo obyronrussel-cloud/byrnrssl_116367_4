@@ -58,7 +58,19 @@
             <h2 id="embeds-heading" class="section-title" data-cms="pages.home.embeds.title"></h2>
             <p class="section-subtitle" data-cms="pages.home.embeds.subtitle"></p>
           </div>
-          <div class="filter-tabs" id="embed-filter-tabs" role="group" aria-label="Filter embedded content"></div>
+          <div class="embed-controls">
+            <div class="filter-tabs" id="embed-filter-tabs" role="group" aria-label="Filter embedded content"></div>
+            <div class="filter-tabs embed-layout-toggle" id="embed-layout-toggle" role="group" aria-label="Featured contents layout">
+              <button type="button" class="filter-tab" data-embed-layout="list" aria-pressed="true" title="List view">
+                <svg class="layout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                <span>List</span>
+              </button>
+              <button type="button" class="filter-tab" data-embed-layout="grid" aria-pressed="false" title="Grid view">
+                <svg class="layout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Grid</span>
+              </button>
+            </div>
+          </div>
         </div>
         <!-- Featured cards (creators, videos, social links) are rendered here by featured.js -->
         <div class="fc-grid" id="featured-cards" hidden></div>
