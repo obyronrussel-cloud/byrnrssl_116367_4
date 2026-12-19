@@ -103,7 +103,7 @@ module.exports = async (req, res) => {
       return send(200, next);
     }
     if (a === "upload") {
-      const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" }[req.query.type];
+      const ext = { "image/jpeg": "jpg", "image/jpg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" }[req.query.type];
       if (!ext || !Buffer.isBuffer(req.body) || req.body.length > 4e6) return send(400, { error: "Use a JPG, PNG, WebP or GIF under 4 MB." });
       const blob = await put(`images/upload.${ext}`, req.body, { access: "public", contentType: req.query.type, addRandomSuffix: true });
       return send(200, { url: blob.url });

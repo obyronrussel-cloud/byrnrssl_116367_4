@@ -158,7 +158,7 @@
     notify = notify || touch;
     var url = h("input", { type: "text", class: "input", placeholder: "https://… or /assets/…" });
     var prev = h("div", { class: "img-prev" });
-    var file = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", hidden: true });
+    var file = h("input", { type: "file", accept: ".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/jpg,image/png,image/webp,image/gif", hidden: true });
     var up = btn("Upload", function () { file.click(); }, "small");
     var clear = btn("Clear", function () { obj[k] = ""; url.value = ""; paint(); notify(); }, "small ghost");
     function paint() {
@@ -274,9 +274,20 @@
         if (built) return; built = true;
         var visibleless = spec.fields.filter(function (f) { return f.k !== "visible"; });
         var g = h("div", { class: "grid" });
-        visibleless.forEach(function (f) { g.append(buildField(item, f)); });
+        var entries = visibleless.map(function (f) {
+          var node = buildField(item, f);
+          g.append(node);
+          return { f: f, node: node };
+        });
+        function syncVisibility() {
+          entries.forEach(function (e) {
+            if (typeof e.f.showWhen === "function") e.node.hidden = !e.f.showWhen(item);
+          });
+        }
+        syncVisibility();
         body.append(g);
-        body.addEventListener("input", function () { title.textContent = spec.title(item, i); });
+        body.addEventListener("input", function () { title.textContent = spec.title(item, i); syncVisibility(); });
+        body.addEventListener("change", function () { title.textContent = spec.title(item, i); syncVisibility(); });
       }
       if (row.open) build();
       row.addEventListener("toggle", function () { if (row.open) build(); });
@@ -309,8 +320,10 @@
     });
   }
   function uploadFile(f) {
-    var prep = f.size > 3500000 && f.type !== "image/gif" ? shrink(f) : Promise.resolve(f);
-    return prep.then(function (body) { return api("upload", body, body.type); }).then(function (r) { return r.url; });
+    var extMap = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+    var mime = f.type === "image/jpg" ? "image/jpeg" : (f.type || extMap[(String(f.name || "").split(".").pop() || "").toLowerCase()] || "");
+    var prep = f.size > 3500000 && mime !== "image/gif" ? shrink(f) : Promise.resolve(f);
+    return prep.then(function (body) { return api("upload", body, body.type === "image/jpg" ? "image/jpeg" : (body.type || mime)); }).then(function (r) { return r.url; });
   }
 
   /* ---------------------------------------------------------- item specs */
@@ -320,15 +333,20 @@
       blank: function () { return { id: SC.uid(), label: "New link", href: "index.html", icon: "link", visible: true }; },
       fields: [F.text("label", "Label"), F.text("href", "Link (page like socials.html, or full https:// URL)", { ph: "socials.html" }), F.sel("icon", "Icon (shown in the mobile tab bar)", NAV_ICONS)] },
     embeds: { noun: "featured item", title: function (e) { return (e.platform || "?") + " — " + (e.title || "Untitled"); },
-      blank: function () { return { visible: true, platform: "YouTube", title: "New item", type: "iframe", aspect: "video", embedUrl: "", fallbackUrl: "", note: "", description: "", meta: "", secondaryUrl: "", secondaryLabel: "" }; },
-      fields: [F.text("platform", "Platform (also the filter tab name)"), F.text("title", "Title"),
-        F.sel("type", "Display as", [{ v: "iframe", l: "Embedded player" }, { v: "link", l: "Link card (no embed)" }]),
-        F.sel("aspect", "Player shape", [{ v: "video", l: "Video (16:9)" }, { v: "standard", l: "Standard (playlist / audio)" }]),
-        F.url("embedUrl", "Embed URL (the provider’s /embed address, https only)", { wide: true }),
-        F.url("fallbackUrl", "Direct URL link (button label is editable in Small labels)", { wide: true }),
-        F.text("note", "Footer note (optional)"), F.text("meta", "Link-card label (link cards only)"),
-        F.area("description", "Link-card description (link cards only)", { rows: 2, wide: true }),
-        F.url("secondaryUrl", "Second link URL (link cards only)"), F.text("secondaryLabel", "Second link label")] },
+      blank: function () { return { visible: true, platform: "YouTube", title: "New item", type: "iframe", aspect: "video", embedUrl: "", fallbackUrl: "", note: "", description: "", meta: "", secondaryUrl: "", secondaryLabel: "", imageUrl: "", caption: "", imageAlt: "" }; },
+      fields: [F.text("platform", "Platform / Category (also the filter tab name)"), F.text("title", "Title"),
+        F.sel("type", "Media type", [{ v: "iframe", l: "Video / Embedded player" }, { v: "photo", l: "Photo" }, { v: "link", l: "Link card (no embed)" }]),
+        F.sel("aspect", "Player shape", [{ v: "video", l: "Video (16:9)" }, { v: "standard", l: "Standard (playlist / audio)" }], { showWhen: function (e) { return e.type !== "photo" && e.type !== "link"; } }),
+        F.url("embedUrl", "Video / Embed URL (the provider’s /embed address, https only)", { wide: true, showWhen: function (e) { return e.type !== "photo" && e.type !== "link"; } }),
+        F.img("imageUrl", "Photo (JPG, JPEG, PNG, WebP)", { wide: true, help: "Upload a photo or paste an image URL. Shown when Photo is selected (or when no video URL is provided). Use Upload to replace or Clear to remove.", showWhen: function (e) { return e.type !== "link"; } }),
+        F.text("caption", "Photo caption (optional)", { wide: true, showWhen: function (e) { return e.type !== "link"; } }),
+        F.text("imageAlt", "Photo alt text (optional)", { showWhen: function (e) { return e.type !== "link"; } }),
+        F.url("fallbackUrl", "Direct URL link (optional, button label is editable in Small labels)", { wide: true }),
+        F.text("note", "Footer note (optional)"),
+        F.text("meta", "Link-card label (link cards only)", { showWhen: function (e) { return e.type === "link"; } }),
+        F.area("description", "Description (optional)", { rows: 2, wide: true }),
+        F.url("secondaryUrl", "Second link URL (link cards only)", { showWhen: function (e) { return e.type === "link"; } }),
+        F.text("secondaryLabel", "Second link label", { showWhen: function (e) { return e.type === "link"; } })] },
     games: { noun: "game", title: function (g) { return g.title || "Untitled"; },
       blank: function () { return { visible: true, platform: "PC", title: "New game", competitive: false, rank: "", role: "", logo: "", url: "" }; },
       fields: [F.text("platform", "Category (also the filter tab)"), F.text("title", "Title"),
@@ -410,7 +428,7 @@
     { id: "featured", label: "Featured contents", group: "Home page", build: function (d) {
       var s = d.pages.home.embeds, c = card("Section text");
       fields(c, s, [F.tog("visible", "Show this section"), F.text("title", "Title"), F.area("subtitle", "Subtitle", { rows: 2, wide: true })]);
-      c = card("Videos, playlists & podcasts", "Platform names become the filter tabs.");
+      c = card("Videos, photos, playlists & podcasts", "Platform names become the filter tabs. Switch any item between Video, Photo, and Link card without creating a new entry.");
       listEditor(c, s.items, specs.embeds);
     } },
     { id: "games", label: "Games", group: "Home page", build: function (d) {

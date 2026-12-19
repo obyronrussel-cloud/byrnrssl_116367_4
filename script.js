@@ -159,14 +159,31 @@ function renderSocials() {
 }
 
 /* Render 3: Featured contents (dropdown rows, the embed loads when a row is opened) */
-function embedIconKey(platform) {
-  const p = String(platform).toLowerCase();
-  if (p.includes("youtube")) return "youtube";
-  return p in PLATFORM_ICONS ? p : "link";
+const PHOTO_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>`;
+
+function embedHasVideo(item) {
+  return item.type !== "photo" && item.type !== "link" && /^https:\/\//i.test((item.embedUrl || "").trim());
+}
+
+function embedPhotoSrc(item) {
+  return window.CMS.safeSrc((item.imageUrl || item.photo || "").trim());
+}
+
+function embedIsPhoto(item) {
+  return item.type === "photo" || (!embedHasVideo(item) && item.type !== "link" && !!embedPhotoSrc(item));
+}
+
+function embedIconHTML(platform, item) {
+  const p = String(platform || "").toLowerCase();
+  if (p.includes("youtube")) return PLATFORM_ICONS.youtube;
+  if (p in PLATFORM_ICONS) return PLATFORM_ICONS[p];
+  return embedIsPhoto(item) ? PHOTO_ICON : PLATFORM_ICONS.link;
 }
 
 function embedFrameHTML(item) {
-  if (item.type !== "link" && /^https:\/\//i.test(item.embedUrl || "")) {
+  const hasVideo = embedHasVideo(item);
+  const photoSrc = embedPhotoSrc(item);
+  if (hasVideo) {
     return `
       <div class="embed-frame-wrapper ${item.aspect === "video" ? "aspect-video" : ""}">
         <iframe
@@ -178,16 +195,38 @@ function embedFrameHTML(item) {
         </iframe>
       </div>`;
   }
+  if (item.type !== "link" && photoSrc) {
+    const caption = (item.caption || "").trim();
+    const desc = (item.description || "").trim();
+    const alt = (item.imageAlt || caption || item.title || "").trim();
+    return `
+      <figure class="featured-photo-figure">
+        <button type="button" class="featured-photo-zoom" aria-label="${escapeHTML("Enlarge photo: " + (caption || item.title || ""))}" aria-haspopup="dialog">
+          <img
+            class="featured-photo-img"
+            src="${escapeHTML(photoSrc)}"
+            alt="${escapeHTML(alt)}"
+            data-desc="${escapeHTML(desc)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </button>
+        ${caption ? `<figcaption class="featured-photo-caption">${escapeHTML(caption)}</figcaption>` : ""}
+        ${desc ? `<p class="featured-photo-desc">${escapeHTML(desc)}</p>` : ""}
+      </figure>`;
+  }
+  const hasFallbackUrl = /^https?:\/\//i.test((item.fallbackUrl || "").trim()) || (item.fallbackUrl || "").trim().startsWith("/");
   return `
     <div class="embed-fallback-card">
       <div>
         <span class="embed-fallback-meta">${escapeHTML(item.meta || item.platform)}</span>
-        <p class="embed-fallback-desc">${escapeHTML(item.description)}</p>
+        ${item.caption ? `<p class="featured-photo-caption">${escapeHTML(item.caption)}</p>` : ""}
+        ${item.description ? `<p class="embed-fallback-desc">${escapeHTML(item.description)}</p>` : ""}
       </div>
-      <div class="project-links">
-        <a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(ui("openOn"))} ${escapeHTML(item.platform)} &nearr;</a>
+      ${(hasFallbackUrl || item.secondaryUrl) ? `<div class="project-links">
+        ${hasFallbackUrl ? `<a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(ui("openOn"))} ${escapeHTML(item.platform)} &nearr;</a>` : ""}
         ${item.secondaryUrl ? `<a href="${escapeHTML(safeUrl(item.secondaryUrl))}" target="_blank" rel="noopener noreferrer" class="btn-link">${escapeHTML(item.secondaryLabel || item.secondaryUrl)} &nearr;</a>` : ""}
-      </div>
+      </div>` : ""}
     </div>`;
 }
 
@@ -222,7 +261,7 @@ function renderEmbeds() {
           (item, i) => `
         <details class="featured-item" data-embed-index="${i}">
           <summary class="featured-summary">
-            <span class="featured-icon">${PLATFORM_ICONS[embedIconKey(item.platform)]}</span>
+            <span class="featured-icon">${embedIconHTML(item.platform, item)}</span>
             <span class="featured-text">
               <span class="embed-platform-tag">${escapeHTML(item.platform)}</span>
               <span class="featured-title">${escapeHTML(item.title)}</span>
@@ -248,12 +287,30 @@ function renderEmbeds() {
         gridEl.querySelectorAll(".featured-item[open]").forEach((other) => {
           if (other !== details) other.open = false;
         });
+        const hasDirectUrl = !!String(item.fallbackUrl || "").trim() && safeUrl(item.fallbackUrl) !== "#";
+        const footerNote = item.note || item.platform || "";
+        const showFooter = footerNote || hasDirectUrl;
         panel.innerHTML = `
           ${embedFrameHTML(item)}
-          <div class="embed-footer">
-            <span>${escapeHTML(item.note || item.platform)}</span>
-            <a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openOriginal"))} &nearr;</a>
-          </div>`;
+          ${showFooter ? `<div class="embed-footer">
+            <span>${escapeHTML(footerNote)}</span>
+            ${hasDirectUrl ? `<a href="${escapeHTML(safeUrl(item.fallbackUrl))}" target="_blank" rel="noopener noreferrer">${escapeHTML(ui("openOriginal"))} &nearr;</a>` : ""}
+          </div>` : ""}`;
+        const photoImg = panel.querySelector(".featured-photo-img");
+        if (photoImg) {
+          photoImg.addEventListener("error", () => {
+            const fig = photoImg.closest(".featured-photo-figure");
+            if (fig) {
+              const box = document.createElement("div");
+              box.className = "embed-fallback-card";
+              const msg = document.createElement("p");
+              msg.className = "embed-fallback-desc";
+              msg.textContent = "This photo couldn't be loaded.";
+              box.append(msg);
+              fig.replaceWith(box);
+            }
+          });
+        }
       } else {
         panel.innerHTML = ""; // unloads the embed and stops playback
       }

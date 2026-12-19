@@ -1,8 +1,10 @@
 /* Photo lightbox, shared by the KKC and Photos pages */
 (function initLightbox() {
-  const grid = document.querySelector(".food-grid");
-  if (!grid) return;
+  const containers = [...document.querySelectorAll(".food-grid, #embeds-grid")];
+  if (!containers.length) return;
+  let activeContainer = containers[0];
   let thumbs = [];
+  const ZOOM_SEL = ".food-zoom, .featured-photo-zoom";
 
   const box = document.createElement("dialog");
   box.className = "food-lightbox";
@@ -20,13 +22,20 @@
   let closeTimer = null;
   let touchStart = null;
 
+  const prevBtn = box.querySelector(".lb-prev");
+  const nextBtn = box.querySelector(".lb-next");
+
   function show(index) {
-    thumbs = [...grid.querySelectorAll(".food-zoom")];
+    thumbs = [...activeContainer.querySelectorAll(ZOOM_SEL)];
+    if (!thumbs.length) return;
     current = (index + thumbs.length) % thumbs.length;
     const thumb = thumbs[current].querySelector("img");
     image.src = thumb.getAttribute("src");
     image.alt = thumb.alt;
-    caption.textContent = `${[thumb.alt, thumb.dataset.desc].filter(Boolean).join(": ")} (${current + 1} of ${thumbs.length})`;
+    const count = thumbs.length > 1 ? ` (${current + 1} of ${thumbs.length})` : "";
+    caption.textContent = `${[thumb.alt, thumb.dataset.desc].filter(Boolean).join(": ")}${count}`;
+    prevBtn.hidden = thumbs.length <= 1;
+    nextBtn.hidden = thumbs.length <= 1;
   }
 
   function open(index) {
@@ -53,9 +62,14 @@
     document.body.style.paddingRight = "";
   });
 
-  grid.addEventListener("click", (e) => {
-    const thumb = e.target.closest(".food-zoom");
-    if (thumb) open([...grid.querySelectorAll(".food-zoom")].indexOf(thumb));
+  containers.forEach((grid) => {
+    grid.addEventListener("click", (e) => {
+      const thumb = e.target.closest(ZOOM_SEL);
+      if (thumb) {
+        activeContainer = grid;
+        open([...grid.querySelectorAll(ZOOM_SEL)].indexOf(thumb));
+      }
+    });
   });
 
   box.addEventListener("click", (e) => {
